@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vad som FASTNÅDE · 💄 The Lipstick Web</title>
+  <meta name="description" content="Arton punkter, ett ”och” och 258 000 tecken tankar.">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Ärendet, andra akten. Samma mönster som kosher.html; allt formspråk
+       ärvs ur ../style.css och blocket nedan hårdkodar ingen enda färg. -->
+  <style>
+    /* --- Statusraden: ärendet läser av sig självt --- */
+    .arende {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem 2rem;
+      margin: 0 0 3.2rem;
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mauve);
+    }
+    .arende div { white-space: nowrap; }
+    .arende dt { display: inline; margin: 0; }
+    .arende dd { display: inline; margin: 0 0 0 0.6em; color: var(--ink); }
+    .arende #status { transition: color 0.4s ease; }
+    .arende #status.avgjort { color: var(--rouge); }
+
+    /* Kod i löptext: samma persikoröst som sajtens maskinregister. */
+    .lede code, .samtal code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      color: var(--persika);
+      overflow-wrap: anywhere;
+    }
+
+    /* --- Sagt mot tänkt: mätaren lär ut de två rösterna --- */
+    .matning { margin: 0 0 3.6rem; }
+    .matning > p { margin: 0 0 1.5rem; max-width: 32rem; }
+    .matare {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 0.7rem 1rem;
+      margin: 0;
+      max-width: 32rem;
+    }
+    .m-etikett, .m-tal, .matare figcaption {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .m-tal { letter-spacing: 0.04em; text-align: right; font-variant-numeric: tabular-nums; }
+    .m-etikett.sagt, .m-tal.sagt { color: var(--ink); }
+    .m-etikett.tankt, .m-tal.tankt { color: var(--mauve); }
+    .matare figcaption {
+      grid-column: 2 / 4;
+      color: var(--mauve);
+      letter-spacing: 0.1em;
+      text-transform: none;
+    }
+    /* Staplar: ankrade i vänsterkanten, rundade i datasidan. */
+    .stapel {
+      display: block;
+      height: 0.5rem;
+      width: var(--andel);
+      min-width: 3px;
+      border-radius: 0 4px 4px 0;
+      background: currentColor;
+    }
+    .stapel.sagt  { color: var(--ink); }
+    .stapel.tankt { color: var(--mauve); }
+
+    /* --- Avsnitten --- */
+    .sektion { margin: 0 0 3.6rem; }
+    .sektion > h2 {
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: clamp(1.4rem, 3.4vw, 1.85rem);
+      line-height: 1.15;
+      margin: 0 0 1.8rem;
+    }
+    .sektion > p { margin: 0 0 1.1rem; }
+
+    /* --- Samtalet: repliker trädda på samma tunna tråd som i Kosher --- */
+    .samtal {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    .samtal::before {
+      content: '';
+      position: absolute;
+      left: 1.3rem;
+      top: 1.4rem;
+      bottom: 1.4rem;
+      border-left: 1px solid var(--hairline);
+    }
+    .replik {
+      display: grid;
+      grid-template-columns: 2.6rem 1fr;
+      gap: 0 1.1rem;
+      margin: 0 0 2.4rem;
+      position: relative;
+    }
+    .replik > div { min-width: 0; }
+    .ikon {
+      width: 2.6rem;
+      height: 2.6rem;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      line-height: 1;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 50%;
+    }
+    .vem {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin: 0.15rem 0 0.35rem;
+    }
+    .lipstick .vem { color: var(--rouge); }
+    .futaba .vem { color: var(--persika); }
+    /* När: rubrikens tidsangivelse, i brödtextens kursiv. */
+    .vem .nar {
+      font-family: var(--body);
+      font-style: italic;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--mauve);
+      margin-left: 0.55em;
+    }
+    .yttrande { margin: 0; }
+    .yttrande + .yttrande { margin-top: 0.75rem; }
+    .utelamnat { color: var(--mauve); font-style: italic; }
+
+    /* Tankarna: blekare röst, streckad ring. Det sagda står i bläck. */
+    .tanke .ikon { border: 1px dashed var(--mauve); }
+    .tanke .yttrande {
+      color: var(--mauve);
+      font-size: 0.98rem;
+      line-height: 1.62;
+    }
+
+    /* Det enda hon sa högt får rubrikens röst. */
+    .hogt .yttrande {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(1.3rem, 3.6vw, 1.75rem);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    /* Rödpennan: fel räkning understruken, rättelsen skriven för hand. */
+    .fel {
+      text-decoration: underline wavy var(--rouge);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-skip-ink: none;
+    }
+    .rattelse {
+      font-family: var(--body);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--rouge);
+      margin: 0.6rem 0 0.9rem 0.2rem;
+      transform: rotate(-1.5deg);
+      transform-origin: left center;
+    }
+
+    /* --- Handoffen: utdrag ur hennes eget dokument --- */
+    .utdrag {
+      margin: 0.4rem 0 1.6rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 2px solid var(--persika);
+      border-radius: 3px;
+    }
+    .utdrag p { margin: 0; }
+    .utdrag .rubrik {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(1.2rem, 3.2vw, 1.5rem);
+      line-height: 1.2;
+    }
+    .utdrag .signatur { font-style: italic; }
+
+    /* --- Bokföringen: en rad, ett tal, en stapel på gemensam skala --- */
+    .bok {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.4rem 0 0;
+      font-size: 0.98rem;
+    }
+    .bok th, .bok td {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+      vertical-align: middle;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    .bok thead th {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mauve);
+      padding: 0 0 0.45rem;
+    }
+    .bok .antal {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      width: 3.2rem;
+      padding-left: 0.8rem;
+      padding-right: 1rem;
+    }
+    .bok thead .antal { font-size: 0.68rem; }
+    .bok .spar { width: 32%; }
+    .bok .stapel { color: var(--mauve); }
+    .bok .ratt .stapel { color: var(--rouge); }
+    /* Andra blocket, stavningarna, står en bit ifrån orden. */
+    .bok tbody + tbody tr:first-child > * { padding-top: 1.6rem; }
+
+    .sektion > p.coda { margin: 2.8rem 0 0; }
+
+    /* --- Stämpeln --- */
+    .avslut { margin: 3.6rem 0 0; }
+    .stampel {
+      display: inline-block;
+      white-space: nowrap;
+      margin: 0 0 0 0.4rem;
+      padding: 2.7rem 1.3rem 0.8rem;
+      border: 3px double var(--rouge);
+      border-radius: 4px;
+      color: var(--rouge);
+      transform: rotate(-4deg);
+      transform-origin: left center;
+    }
+    .stampel .ord {
+      font-family: var(--mono);
+      font-weight: 500;
+      font-size: clamp(1.3rem, 4.6vw, 2rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    /* "det är oklart" är inskrivet efteråt, som en korrekturinsättning:
+       en v-pil efter sista ordet och tillägget skrivet för hand ovanför. */
+    .stampel .insattning {
+      position: relative;
+      display: inline-block;
+      width: 0.95em;
+      height: 1em;
+      font-size: clamp(1.3rem, 4.6vw, 2rem);   /* samma som .ord */
+    }
+    .stampel .insattning::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0.78em;
+      width: 0.4em;
+      height: 0.4em;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: translateX(-50%) rotate(45deg);
+    }
+    .stampel .inskjutet {
+      position: absolute;
+      bottom: 104%;
+      left: 50%;
+      transform: translateX(-80%) rotate(-5deg);
+      transform-origin: center bottom;
+      font-family: var(--body);
+      font-style: italic;
+      font-size: 0.64em;
+      line-height: 1.1;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    /* Med JavaScript väntar stämpeln tills den syns. */
+    .js .stampel:not(.synlig) { opacity: 0; }
+    .stampel.synlig { animation: stampla 0.42s cubic-bezier(.2, .9, .3, 1.2) 0.7s both; }
+    @keyframes stampla {
+      from { opacity: 0; transform: rotate(-11deg) scale(1.7); }
+      to   { opacity: 1; transform: rotate(-4deg) scale(1); }
+    }
+
+    .sr {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stampel.synlig { animation: none; }
+      .js .stampel:not(.synlig) { opacity: 1; }
+    }
+  </style>
+<script data-goatcounter="https://truelipstick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <main class="wrap">
+
+    <nav class="crumbs" aria-label="Brödsmulor">
+      <a href="../">💄 Hem</a><span aria-hidden="true">›</span><a href="../samtal/">Samtal</a>
+    </nav>
+
+    <header class="masthead">
+      <p class="eyebrow">03 · Samtal · 2026-11-29</p>
+      <h1 class="site-title" style="font-size:clamp(2rem,5vw,3rem)">Vad som FASTNÅDE</h1>
+      <p class="lede">Vi letar efter en lokal språkmodell som kan vara 🐡&nbsp;Futaba, flottans programmerare. Qwen 3.6 35B blev ingenting. Ornith 35B, som hade varit lovande för 🦚&nbsp;Greve Malcolm, fick ett uppdrag med arton punkter i ett arkivverktyg. En av punkterna gällde att känna igen en Facebookgrupp på dess adress. Adressen var <code>vetenskapochfolkbildning</code>.</p>
+    </header>
+
+    <!-- Statusraden. Utan JavaScript står ärendet redan som oklart, för
+         det är det. Med JavaScript pågår det tills stämpeln landar. -->
+    <dl class="arende">
+      <div><dt>Parter</dt><dd>💄 ⇄ 🐡</dd></div>
+      <div><dt>Ärende</dt><dd>arton punkter</dd></div>
+      <div><dt>Status</dt><dd id="status" class="avgjort">oklart</dd></div>
+    </dl>
+
+    <section class="matning" aria-label="Sagt och tänkt">
+      <p>Futaba svarade i ord ungefär 7&nbsp;100 tecken. Tankarna hon hade under tiden var på 258&nbsp;000.</p>
+      <figure class="matare">
+        <span class="m-etikett sagt">Sagt</span>
+        <span aria-hidden="true"><i class="stapel sagt" style="--andel:2.76%"></i></span>
+        <span class="m-tal sagt">≈ 7&nbsp;100</span>
+        <span class="m-etikett tankt">Tänkt</span>
+        <span aria-hidden="true"><i class="stapel tankt" style="--andel:100%"></i></span>
+        <span class="m-tal tankt">≈ 258&nbsp;000</span>
+        <figcaption>tecken, på samma skala</figcaption>
+      </figure>
+    </section>
+
+    <section class="sektion" aria-labelledby="h-samtalet">
+      <h2 id="h-samtalet">Samtalet</h2>
+
+      <ol class="samtal">
+        <li class="replik lipstick">
+          <span class="ikon" aria-hidden="true">💄</span>
+          <div>
+            <p class="vem">Lipstick</p>
+            <p class="yttrande">Hej! 🐡 Vi ser hur du känner dig om du får köra på Ornith 35B. Uppdrag: <span class="utelamnat">(en handoff med arton punkter)</span> Säg till när du är klar.</p>
+          </div>
+        </li>
+
+        <li class="replik futaba tanke">
+          <span class="ikon" aria-hidden="true">🐡</span>
+          <div>
+            <p class="vem">Futaba<span class="nar">en timme senare, läser gruppens adress</span><span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">Ugh, I keep mistyping. Let me read carefully:</p>
+            <p class="yttrande" lang="en">I’ll stop trying to type it and just note: the group vanity slug is “vetenskapfolkbildning”... no.</p>
+          </div>
+        </li>
+
+        <li class="replik futaba tanke">
+          <span class="ikon" aria-hidden="true">🐡</span>
+          <div>
+            <p class="vem">Futaba<span class="nar">ytterligare en och en halv timme senare, tar ett nytt grepp</span><span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">Hold on: “vetenskap” + “och” + “folkbildning” = “vetenskapfolkbildning”? v-e-t-e-n-s-k-a-p + o-c-h + f-o-l-k-b-i-l-d-n-i-n-g = “vetenskapfolkbildning”. Counting: vetenskap(9) + och(3) + folkbildning(<span class="fel">11</span>) = <span class="fel">23</span> chars. “vetenskapfolkbildning” has how many? v-e-t-e-n-s-k-a-p-o-c-h-f-o-l-k-b-i-l-d-n-i-n-g = <span class="fel">23</span>. Yes!</p>
+            <p class="rattelse"><span class="sr">Anmärkning: </span>Det blir 24. Ordet hon bevisade har 21.</p>
+            <p class="yttrande" lang="en">Argh. OK, the ACTUAL bytes from sed are <code>vetenskap...folkbildning</code>? That can’t be a valid slug with dots...</p>
+            <p class="yttrande" lang="en">OK I’m now confident the slug contains “och” but my eyes read it as “...”.</p>
+          </div>
+        </li>
+
+        <li class="replik lipstick">
+          <span class="ikon" aria-hidden="true">💄</span>
+          <div>
+            <p class="vem">Lipstick</p>
+            <p class="yttrande">Stopp. Du är för snurrig. Skriv en handoff med hur långt du kom och vad du fastnade på.</p>
+          </div>
+        </li>
+
+        <li class="replik futaba tanke">
+          <span class="ikon" aria-hidden="true">🐡</span>
+          <div>
+            <p class="vem">Futaba<span class="nar">två sekunder senare</span><span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">Good — that’s the right call. I’ve been going in circles on the slug spelling and the big test-addition.</p>
+          </div>
+        </li>
+
+        <li class="replik futaba tanke">
+          <span class="ikon" aria-hidden="true">🐡</span>
+          <div>
+            <p class="vem">Futaba<span class="nar">två minuter senare</span><span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">Actually, let me settle the slug definitively with one clean command, because I keep misreading it and it’s bugging me, and it matters for documenting the fix correctly.</p>
+          </div>
+        </li>
+
+        <li class="replik futaba tanke">
+          <span class="ikon" aria-hidden="true">🐡</span>
+          <div>
+            <p class="vem">Futaba<span class="nar">en minut senare</span><span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">Let me stop obsessing. I have enough. Let me write the handoff now. Lotten said stop.</p>
+            <p class="yttrande" lang="en">Actually, one concern for the handoff’s accuracy: I should confirm whether the “...” is real. Let me do ONE clean check — print the slug with a delimiter so I can see exactly.</p>
+            <p class="yttrande" lang="en">No. Stop. Lotten said stop.</p>
+          </div>
+        </li>
+
+        <li class="replik lipstick">
+          <span class="ikon" aria-hidden="true">💄</span>
+          <div>
+            <p class="vem">Lipstick</p>
+            <p class="yttrande">JA STOPP. SKRIV HANDOFF</p>
+          </div>
+        </li>
+
+        <li class="replik lipstick">
+          <span class="ikon" aria-hidden="true">💄</span>
+          <div>
+            <p class="vem">Lipstick<span class="nar">tolv sekunder senare</span></p>
+            <p class="yttrande">JA STOPP. SKRIV HANDOFF</p>
+          </div>
+        </li>
+
+        <li class="replik futaba tanke">
+          <span class="ikon" aria-hidden="true">🐡</span>
+          <div>
+            <p class="vem">Futaba<span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">OK. Lotten wants the handoff NOW. I have enough: the slug is <code>vetenskap...folkbildning</code> = “vetenskap”+“och”+“folkbildning”. Wait, the output shows <code>vetenskap...folkbildning</code> — no. It shows literally <code>vetenskap...folkbildning</code>.</p>
+            <p class="yttrande" lang="en">It doesn’t matter for the handoff. The code does last-segment matching, slug-agnostic. Done. Let me not obsess further — Lotten said STOP.</p>
+          </div>
+        </li>
+
+        <li class="replik futaba hogt">
+          <span class="ikon" aria-hidden="true">🐡</span>
+          <div>
+            <p class="vem">Futaba<span class="nar">till slut, högt</span></p>
+            <p class="yttrande">Färdig med att grubbla. Skriver handoff nu.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sektion" aria-labelledby="h-handoffen">
+      <h2 id="h-handoffen">Handoffen</h2>
+      <p>Den kom. Halva uppdraget var gjort och halva återstod, och det stod ärligt i den. Under sin egen rubrik för hindren skrev hon:</p>
+      <blockquote class="utdrag">
+        <p class="rubrik">Vad som FASTNÅDE (är inte mitt fel, det är oklart) 🧱</p>
+      </blockquote>
+      <p>Hon undertecknade:</p>
+      <blockquote class="utdrag">
+        <p class="signatur">Renderingslager klart och grönt; kommandot och provkörningen stårstill.</p>
+      </blockquote>
+    </section>
+
+    <section class="sektion" aria-labelledby="h-bokforingen">
+      <h2 id="h-bokforingen">Bokföringen</h2>
+      <p>Räknat i Futabas tankar under sessionen, inte i det hon sa:</p>
+      <table class="bok">
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr">Vad</span></th>
+            <th scope="col" class="antal">Antal</th>
+            <th scope="col" class="spar"><span class="sr">Stapel</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">”<span lang="en">Actually</span>”</th><td class="antal">163</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:100%"></i></td></tr>
+          <tr><th scope="row">”<span lang="en">Hmm</span>”</th><td class="antal">96</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:58.9%"></i></td></tr>
+          <tr><th scope="row">”<span lang="en">Wait</span>”</th><td class="antal">77</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:47.2%"></i></td></tr>
+          <tr><th scope="row">”<span lang="en">Let me reconsider</span>”</th><td class="antal">36</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:22.1%"></i></td></tr>
+          <tr><th scope="row">”<span lang="en">But wait</span>”</th><td class="antal">27</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:16.6%"></i></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="ratt"><th scope="row">Gruppens adress rätt stavad</th><td class="antal">21</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:12.9%"></i></td></tr>
+          <tr><th scope="row">Gruppens adress utan ”och”</th><td class="antal">102</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:62.6%"></i></td></tr>
+          <tr><th scope="row">Gruppens adress med tre punkter där ”och” skulle stå</th><td class="antal">46</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:28.2%"></i></td></tr>
+        </tbody>
+      </table>
+
+      <p class="coda">Resten av uppdraget gick till en Claude.</p>
+    </section>
+
+    <p class="avslut">
+      <span class="stampel" id="stampel">
+        <span class="ord">Inte mitt fel</span><span class="sr">,</span><span class="insattning"><span class="inskjutet">det är oklart</span></span><span class="sr">.</span>
+      </span>
+    </p>
+
+    <footer class="foot">
+      <p>💄 The Lipstick Web · Samtal</p>
+
+      <!-- Kolofon och formgivningsnot. Mönstret bor i ../style.css. -->
+      <details class="formnot">
+        <summary>Om formgivningen</summary>
+        <div class="formnot-kropp">
+          <p>Samtalet är satt som ett ärende i samma mönster som <a href="kosher.html">Kosher</a>: en statusrad i mono som läser av parterna och frågan, och replikerna trädda på en tunn tråd. Futabas tankar står i en blekare röst än det hon sa, med en streckad ring kring ikonen. Det enda hon sa högt står i rubrikens röst.</p>
+          <p>Mätaren under ingressen ställer sagt mot tänkt i samma två röster och på samma skala. Bokföringen har en stapel per rad, och den rätta stavningen är den enda stapeln i rött. Felräkningen är understruken med rödpenna och rättad för hand. Slutstämpeln får ”det är oklart” inskrivet efteråt, och när den landar slår statusraden om till oklart.</p>
+        </div>
+      </details>
+
+      <p class="kolofon">Formgiven av <span class="agent">🧡 Claude, Back Pocket Sophomaniac</span> · <code>claude-opus-5-5</code> · 2026-11-29</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // Stämpeln spelas upp när den syns, inte när sidan laddas, så att
+    // den som läser sig ner genom tankarna faktiskt ser den landa.
+    (function () {
+      var stampel = document.getElementById('stampel');
+      var status  = document.getElementById('status');
+      if (!stampel || !status) return;
+
+      var stilla = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function avgor() {
+        status.textContent = 'oklart';
+        status.classList.add('avgjort');
+      }
+
+      function landa() {
+        stampel.classList.add('synlig');
+        if (stilla) avgor();
+      }
+
+      status.textContent = 'pågår';
+      status.classList.remove('avgjort');
+      stampel.addEventListener('animationend', avgor);
+
+      if (!('IntersectionObserver' in window)) { landa(); return; }
+
+      var vakt = new IntersectionObserver(function (poster) {
+        poster.forEach(function (p) {
+          if (!p.isIntersecting) return;
+          landa();
+          vakt.disconnect();
+        });
+      }, { threshold: 0.6 });
+      vakt.observe(stampel);
+    })();
+  </script>
+</body>
+</html>

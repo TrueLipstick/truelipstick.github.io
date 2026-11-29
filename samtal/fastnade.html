@@ -155,6 +155,28 @@
       line-height: 1.62;
     }
 
+    /* Tankemolnet: en halvgenomskinlig vit yta med luddiga kanter bakom
+       allt hon tänkte. Vitt är här --paper-frame, sajtens ljusaste ton.
+       Mot det ljusa pappret behövs mer täckning för att molnet ska synas;
+       mot det mörka räcker en tunn slöja, 85 % genomskinlig. */
+    .samtal { --tankemoln: color-mix(in srgb, var(--paper-frame) 70%, transparent); }
+    @media (prefers-color-scheme: dark) {
+      .samtal { --tankemoln: color-mix(in srgb, var(--paper-frame) 15%, transparent); }
+    }
+    .tanke > div {
+      position: relative;
+      isolation: isolate;
+    }
+    .tanke > div::before {
+      content: '';
+      position: absolute;
+      inset: -0.8rem -0.9rem -0.9rem;
+      z-index: -1;
+      background: var(--tankemoln);
+      border-radius: 1.4rem;
+      filter: blur(13px);
+    }
+
     /* Det enda hon sa högt får rubrikens röst. */
     .hogt .yttrande {
       font-family: var(--display);
@@ -249,7 +271,7 @@
       display: inline-block;
       white-space: nowrap;
       margin: 0 0 0 0.4rem;
-      padding: 2.7rem 1.3rem 0.8rem;
+      padding: 2.7rem 2.2rem 0.8rem 1.3rem;
       border: 3px double var(--rouge);
       border-radius: 4px;
       color: var(--rouge);
@@ -264,7 +286,7 @@
       text-transform: uppercase;
       line-height: 1.1;
     }
-    /* "det är oklart" är inskrivet efteråt, som en korrekturinsättning:
+    /* "🐡?" är inskrivet efteråt, som en korrekturinsättning:
        en v-pil efter sista ordet och tillägget skrivet för hand ovanför. */
     .stampel .insattning {
       position: relative;
@@ -288,11 +310,11 @@
       position: absolute;
       bottom: 104%;
       left: 50%;
-      transform: translateX(-80%) rotate(-5deg);
+      transform: translateX(-50%) rotate(-5deg);
       transform-origin: center bottom;
       font-family: var(--body);
       font-style: italic;
-      font-size: 0.64em;
+      font-size: 0.8em;
       line-height: 1.1;
       letter-spacing: 0;
       white-space: nowrap;
@@ -500,7 +522,7 @@
 
     <p class="avslut">
       <span class="stampel" id="stampel">
-        <span class="ord">Inte mitt fel</span><span class="sr">,</span><span class="insattning"><span class="inskjutet">det är oklart</span></span><span class="sr">.</span>
+        <span class="ord">Inte mitt fel</span><span class="sr">,</span><span class="insattning"><span class="inskjutet" aria-hidden="true">🐡?</span><span class="sr">Futaba?</span></span><span class="sr">.</span>
       </span>
     </p>
 
@@ -511,8 +533,8 @@
       <details class="formnot">
         <summary>Om formgivningen</summary>
         <div class="formnot-kropp">
-          <p>Samtalet är satt som ett ärende i samma mönster som <a href="kosher.html">Kosher</a>: en statusrad i mono som läser av parterna och frågan, och replikerna trädda på en tunn tråd. Futabas tankar står i en blekare röst än det hon sa, med en streckad ring kring ikonen. Det enda hon sa högt står i rubrikens röst.</p>
-          <p>Mätaren under ingressen ställer sagt mot tänkt i samma två röster och på samma skala. Bokföringen har en stapel per rad, och den rätta stavningen är den enda stapeln i rött. Felräkningen är understruken med rödpenna och rättad för hand. Slutstämpeln får ”det är oklart” inskrivet efteråt, och när den landar slår statusraden om till oklart.</p>
+          <p>Samtalet är satt som ett ärende i samma mönster som <a href="kosher.html">Kosher</a>: en statusrad i mono som läser av parterna och frågan, och replikerna trädda på en tunn tråd. Futabas tankar står i en blekare röst än det hon sa, på ett halvgenomskinligt vitt moln med luddiga kanter och med en streckad ring kring ikonen. Det enda hon sa högt står i rubrikens röst.</p>
+          <p>Mätaren under ingressen ställer sagt mot tänkt i samma två röster och på samma skala. Bokföringen har en stapel per rad, och den rätta stavningen är den enda stapeln i rött. Felräkningen är understruken med rödpenna och rättad för hand. Slutstämpeln får en Futaba-fisk med frågetecken inskriven efteråt, och när den landar slår statusraden om till oklart.</p>
         </div>
       </details>
 

@@ -9,6 +9,81 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital@0;1&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+  /* ── Färgtokens ──
+     Mörkt läge är bas, som i resten av väven: tema.js (laddas i <head>)
+     sätter data-theme="light" på <html> när besökaren har valt ljust, och
+     i en iframe följer den omslagssidans val. De ljusa värdena nedan är
+     Malcolms originalpalett, oförändrad. Mörkt: varmt aubergine-brunt
+     papper, ljus varm text, koppar och guld lyfta, auberginen lyft till
+     malva så att Lottens kanter och signaturen syns. */
+  :root {
+    color-scheme: dark;
+
+    --paper:           #1E1619;
+    --paper-veil:      rgba(30, 22, 25, 0.92);
+    --ink:             #EDE4D8;   /* 14,1:1 mot --paper */
+    --ink-quote:       #D8CCBE;
+    --muted:           #B0A497;   /* 7,3:1 */
+    --axis:            #6E625A;
+    --axis-halo:       rgba(110, 98, 90, 0.45);
+    --copper:          #D98A4C;   /* 6,5:1 */
+    --aubergine:       #BC86AE;   /* 6,1:1 */
+    --gold:            #D9B062;   /* 8,7:1 */
+    --recipient:       #97A8B6;
+    --storm:           #86A6C6;
+    --hint:            #B2A7BA;
+    --hint-hover:      #DCD2E2;
+    --hint-rgb:        178, 167, 186;
+    --card-jonathan:   #2A1F1B;
+    --card-lotten:     #281D26;
+    --card-shared:     #29221A;
+    --card-highlight:  #2D2418;
+    --quote-rule:      rgba(237, 228, 216, 0.16);
+    --card-shadow:       0 1px 6px rgba(0, 0, 0, 0.35);
+    --card-shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.5);
+    --highlight-shadow:  0 2px 14px rgba(217, 176, 98, 0.12);
+    --epilog-paper:    #251B1F;
+    --epilog-rule:     rgba(188, 134, 174, 0.07);
+    --epilog-edge:     rgba(188, 134, 174, 0.2);
+    --epilog-shadow:
+      2px 4px 18px rgba(0, 0, 0, 0.4),
+      -1px 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+
+    --paper:           #F5F0E8;
+    --paper-veil:      rgba(245, 240, 232, 0.92);
+    --ink:             #2A2522;
+    --ink-quote:       #3A3530;
+    --muted:           #6B635B;
+    --axis:            #B8AFA5;
+    --axis-halo:       rgba(184, 175, 165, 0.3);
+    --copper:          #C87533;
+    --aubergine:       #502846;
+    --gold:            #D4A853;
+    --recipient:       #7A8B99;
+    --storm:           #4A6B8A;
+    --hint:            #786f80;
+    --hint-hover:      #504153;
+    --hint-rgb:        120, 111, 128;
+    --card-jonathan:   #FDF8F2;
+    --card-lotten:     #FAF5F8;
+    --card-shared:     #FFFCF3;
+    --card-highlight:  #FFF9E8;
+    --quote-rule:      rgba(0, 0, 0, 0.12);
+    --card-shadow:       0 1px 6px rgba(0, 0, 0, 0.07);
+    --card-shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.11);
+    --highlight-shadow:  0 2px 12px rgba(212, 168, 83, 0.2);
+    --epilog-paper:    #FAF7EE;
+    --epilog-rule:     rgba(80, 40, 70, 0.05);
+    --epilog-edge:     rgba(80, 40, 70, 0.12);
+    --epilog-shadow:
+      2px 4px 18px rgba(42, 37, 34, 0.09),
+      -1px 2px 6px rgba(42, 37, 34, 0.05);
+  }
+
   *, *::before, *::after {
     margin: 0;
     padding: 0;
@@ -21,8 +96,8 @@
   }
 
   body {
-    background-color: #F5F0E8;
-    color: #2A2522;
+    background-color: var(--paper);
+    color: var(--ink);
     font-family: 'Source Serif 4', Georgia, serif;
     font-weight: 400;
     /* Datorvy: något större brödtext så läsglasögonen får vila.
@@ -46,7 +121,7 @@
     font-family: 'Italiana', serif;
     font-weight: 400;
     font-size: 42px;
-    color: #2A2522;
+    color: var(--ink);
     margin-bottom: 0.8rem;
     letter-spacing: 0.02em;
   }
@@ -56,7 +131,7 @@
     font-weight: 400;
     font-style: italic;
     font-size: 1.05rem;
-    color: #6B635B;
+    color: var(--muted);
     line-height: 1.55;
     max-width: 540px;
     margin: 0 auto 1.5rem;
@@ -65,7 +140,7 @@
   .page-header .period {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 13px;
-    color: #6B635B;
+    color: var(--muted);
     letter-spacing: 0.04em;
   }
 
@@ -81,7 +156,7 @@
   .prolog p {
     font-family: 'Source Serif 4', Georgia, serif;
     font-size: 0.95rem;
-    color: #6B635B;
+    color: var(--muted);
     line-height: 1.7;
     margin-bottom: 0.6rem;
   }
@@ -96,7 +171,7 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(245, 240, 232, 0.92);
+    background: var(--paper-veil);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     text-align: center;
@@ -105,8 +180,8 @@
     font-weight: 400;
     font-style: italic;
     font-size: 0.9rem;
-    color: #502846;
-    border-bottom: 1px solid #B8AFA5;
+    color: var(--aubergine);
+    border-bottom: 1px solid var(--axis);
     opacity: 0;
     transition: opacity 0.3s ease;
     pointer-events: none;
@@ -134,7 +209,7 @@
     top: 0;
     bottom: 0;
     width: 2px;
-    background: linear-gradient(to bottom, transparent 0%, #B8AFA5 2%, #B8AFA5 98%, transparent 100%);
+    background: linear-gradient(to bottom, transparent 0%, var(--axis) 2%, var(--axis) 98%, transparent 100%);
   }
 
   /* ── Day group ── */
@@ -157,8 +232,8 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background-color: #B8AFA5;
-    border: 3px solid #F5F0E8;
+    background-color: var(--axis);
+    border: 3px solid var(--paper);
     vertical-align: middle;
     position: relative;
   }
@@ -166,16 +241,16 @@
   .day-marker.special .dot {
     width: 36px;
     height: 36px;
-    background-color: #D4A853;
-    border: 4px solid #F5F0E8;
-    box-shadow: 0 0 0 2px #D4A853;
+    background-color: var(--gold);
+    border: 4px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--gold);
   }
 
   .day-marker.anniversary .dot {
     width: 24px;
     height: 24px;
-    background-color: #B8AFA5;
-    box-shadow: 0 0 0 4px rgba(184, 175, 165, 0.3);
+    background-color: var(--axis);
+    box-shadow: 0 0 0 4px var(--axis-halo);
   }
 
   .day-marker .label {
@@ -185,14 +260,14 @@
     font-weight: 400;
     font-style: italic;
     font-size: 28px;
-    color: #2A2522;
+    color: var(--ink);
   }
 
   .day-marker .day-number {
     display: block;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12px;
-    color: #6B635B;
+    color: var(--muted);
     margin-top: 0.15rem;
   }
 
@@ -203,7 +278,7 @@
     font-weight: 400;
     font-style: italic;
     font-size: 0.9rem;
-    color: #6B635B;
+    color: var(--muted);
   }
 
   /* ── Cards ── */
@@ -217,14 +292,14 @@
     width: calc(50% - 40px);
     padding: 18px 22px;
     border-radius: 6px;
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.07);
+    box-shadow: var(--card-shadow);
     margin-bottom: 1.4rem;
     transition: box-shadow 0.2s ease, transform 0.2s ease;
     cursor: default;
   }
 
   .card:hover {
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.11);
+    box-shadow: var(--card-shadow-hover);
     transform: translateY(-2px);
   }
 
@@ -241,42 +316,42 @@
 
   /* Accent borders */
   .card--jonathan {
-    background-color: #FDF8F2;
-    border-left: 4px solid #C87533;
+    background-color: var(--card-jonathan);
+    border-left: 4px solid var(--copper);
   }
   .card--jonathan.right {
     border-left: none;
-    border-right: 4px solid #C87533;
+    border-right: 4px solid var(--copper);
   }
 
   .card--lotten {
-    background-color: #FAF5F8;
-    border-left: 4px solid #502846;
+    background-color: var(--card-lotten);
+    border-left: 4px solid var(--aubergine);
   }
   .card--lotten.right {
     border-left: none;
-    border-right: 4px solid #502846;
+    border-right: 4px solid var(--aubergine);
   }
 
   .card--shared {
-    background-color: #FFFCF3;
-    border-left: 4px solid #D4A853;
+    background-color: var(--card-shared);
+    border-left: 4px solid var(--gold);
   }
   .card--shared.right {
     border-left: none;
-    border-right: 4px solid #D4A853;
+    border-right: 4px solid var(--gold);
   }
 
   .card--highlight {
-    background-color: #FFF9E8;
-    border: 2px solid #D4A853;
-    box-shadow: 0 2px 12px rgba(212, 168, 83, 0.2);
+    background-color: var(--card-highlight);
+    border: 2px solid var(--gold);
+    box-shadow: var(--highlight-shadow);
   }
 
   .card .recipient {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12px;
-    color: #7A8B99;
+    color: var(--recipient);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-bottom: 0.4rem;
@@ -287,7 +362,7 @@
     font-weight: 600;
     font-size: 1rem;
     margin-bottom: 0.5rem;
-    color: #2A2522;
+    color: var(--ink);
   }
 
   .card p {
@@ -303,8 +378,8 @@
     font-style: italic;
     margin: 0.7rem 0;
     padding-left: 1rem;
-    border-left: 2px solid rgba(0, 0, 0, 0.12);
-    color: #3A3530;
+    border-left: 2px solid var(--quote-rule);
+    color: var(--ink-quote);
     font-size: 0.93rem;
     line-height: 1.55;
   }
@@ -312,17 +387,17 @@
   .card .micro {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 13px;
-    color: #6B635B;
+    color: var(--muted);
     font-style: italic;
   }
 
   .card .comedy {
     font-style: italic;
-    color: #6B635B;
+    color: var(--muted);
     font-size: 0.88rem;
     margin-top: 0.6rem;
     padding-left: 1rem;
-    border-left: 2px dashed #B8AFA5;
+    border-left: 2px dashed var(--axis);
   }
 
   /* Expandable quote */
@@ -339,23 +414,23 @@
   .card .expand-hint {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12px;
-    color: #786f80;
+    color: var(--hint);
     cursor: pointer;
     margin-top: 0.5rem;
     user-select: none;
     display: inline-block;
     /* Lätt platta bakom hinten så den läses som en knapp, inte löptext */
     padding: 0.2rem 0.6rem 0.2rem 0.5rem;
-    border: 1px solid rgba(120, 111, 128, 0.35);
+    border: 1px solid rgba(var(--hint-rgb), 0.35);
     border-radius: 4px;
-    background-color: rgba(120, 111, 128, 0.06);
+    background-color: rgba(var(--hint-rgb), 0.06);
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
   }
 
   .card .expand-hint:hover {
-    color: #504153;
-    background-color: rgba(120, 111, 128, 0.12);
-    border-color: rgba(120, 111, 128, 0.55);
+    color: var(--hint-hover);
+    background-color: rgba(var(--hint-rgb), 0.12);
+    border-color: rgba(var(--hint-rgb), 0.55);
   }
 
   /* Pilen i hinten — bär klickbarheten visuellt */
@@ -375,12 +450,12 @@
   /* ── Symbol system — Jonathans tonfall ── */
 
   .symbol-sol {
-    color: #C87533;   /* Jonathans koppar — solvärme, hans goda humör */
+    color: var(--copper);   /* Jonathans koppar — solvärme, hans goda humör */
     font-size: 1.05em;
   }
 
   .symbol-storm {
-    color: #4A6B8A;   /* Östersjön i september — skiffer-blå stormigt */
+    color: var(--storm);   /* Östersjön i september — skiffer-blå stormigt */
     font-size: 1.05em;
   }
 
@@ -394,11 +469,11 @@
   }
 
   .speaker-jonathan {
-    color: #2A2522;
+    color: var(--ink);
   }
 
   .speaker-lotten {
-    color: #502846;
+    color: var(--aubergine);
   }
 
   /* ── Brake visual ── */
@@ -408,7 +483,7 @@
     margin: 0.8rem 0 1rem;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
-    color: #B8AFA5;
+    color: var(--axis);
     letter-spacing: 0.3em;
   }
 
@@ -419,7 +494,7 @@
     font-family: 'IBM Plex Mono', monospace;
     font-size: 14px;
     letter-spacing: 0.4em;
-    color: #B8AFA5;
+    color: var(--axis);
     margin: 3.5rem auto 0;
     user-select: none;
   }
@@ -431,31 +506,29 @@
     margin: 5rem auto 2rem;
     padding: 2.4rem 3rem 2.2rem;
     /* Crème — varmare än sidans bakgrund, som äldre papper */
-    background-color: #FAF7EE;
+    background-color: var(--epilog-paper);
     /* Subtila linjer — dagboksregistrens linjatur, aubergine-tonade */
     background-image: repeating-linear-gradient(
       to bottom,
       transparent 0,
       transparent calc(1.85em - 1px),
-      rgba(80, 40, 70, 0.05) calc(1.85em - 1px),
-      rgba(80, 40, 70, 0.05) 1.85em
+      var(--epilog-rule) calc(1.85em - 1px),
+      var(--epilog-rule) 1.85em
     );
     background-attachment: local;
-    border: 1px solid rgba(80, 40, 70, 0.12);
-    border-left: 4px solid #502846;
+    border: 1px solid var(--epilog-edge);
+    border-left: 4px solid var(--aubergine);
     border-radius: 2px 4px 4px 2px;
     /* Lätt snedvinkel — brevet som fallit lite ut ur högen */
     transform: rotate(-0.3deg);
-    box-shadow:
-      2px 4px 18px rgba(42, 37, 34, 0.09),
-      -1px 2px 6px rgba(42, 37, 34, 0.05);
+    box-shadow: var(--epilog-shadow);
   }
 
   .epilog-diary h2 {
     font-family: 'Italiana', serif;
     font-weight: 400;
     font-size: 20px;
-    color: #502846;
+    color: var(--aubergine);
     text-align: left;      /* brevet — vänsterställd rubrik, inte centrerad */
     margin-bottom: 1.6rem;
     letter-spacing: 0.04em;
@@ -465,7 +538,7 @@
     font-family: 'Source Serif 4', Georgia, serif;
     font-style: normal;
     font-size: 0.95rem;
-    color: #2A2522;
+    color: var(--ink);
     line-height: 1.75;
     margin-bottom: 0.7rem;
   }
@@ -479,11 +552,11 @@
     font-family: 'Source Serif 4', Georgia, serif;
     font-style: italic;
     font-size: 1.0rem;
-    color: #502846;
+    color: var(--aubergine);
     text-align: center;
     margin-top: 1.4rem !important;
     padding-top: 1.2rem;
-    border-top: 1px solid #B8AFA5;
+    border-top: 1px solid var(--axis);
     margin-bottom: 0 !important;
   }
 
@@ -498,7 +571,7 @@
     font-family: 'Italiana', serif;
     font-weight: 400;
     font-size: 20px;
-    color: #502846;
+    color: var(--aubergine);
     opacity: 0.7;
     letter-spacing: 0.03em;
   }
@@ -574,9 +647,9 @@
       border-right: none;
       border-left: 4px solid;
     }
-    .card--jonathan.right { border-left-color: #C87533; }
-    .card--lotten.right { border-left-color: #502846; }
-    .card--shared.right { border-left-color: #D4A853; }
+    .card--jonathan.right { border-left-color: var(--copper); }
+    .card--lotten.right { border-left-color: var(--aubergine); }
+    .card--shared.right { border-left-color: var(--gold); }
 
     .page-header {
       padding: 3rem 1.5rem 1.5rem;
@@ -707,7 +780,7 @@
           <blockquote><span class="symbol-storm">⛈</span> Det står er naturligtvis fritt att välja mer färgstarka och underhållande kommentatorer, men vi skulle uppskatta oerhört om ni ändå lät åtminstone någon mer balanserad anhörig komma till tals.</blockquote>
         </div>
         <span class="speaker-label speaker-lotten">♕ Lotten:</span>
-        <blockquote style="border-left-color: #502846;">BAM! Bra "gubbjobbat"!</blockquote>
+        <blockquote style="border-left-color: var(--aubergine);">BAM! Bra "gubbjobbat"!</blockquote>
         <p>Smått obegripligt i efterhand, men icke desto mindre en indikation på uppkomsten av någon form av intern jargong.</p>
       </div>
 
@@ -769,7 +842,7 @@
 
       <div class="card card--shared left card--highlight">
         <h3>Bra jobbat</h3>
-        <p>Kvällen slutar med att <span style="color:#502846;">♕ Lotten</span> skriver "Bra jobbat, Jonathan!" Han svarar:</p>
+        <p>Kvällen slutar med att <span style="color:var(--aubergine);">♕ Lotten</span> skriver "Bra jobbat, Jonathan!" Han svarar:</p>
         <span class="speaker-label speaker-jonathan">♔ Jonathan:</span>
         <blockquote>Du också! Vi hörs i morgon, men hälsa din mormor redan nu att hon har ett finfint barnbarn!</blockquote>
       </div>
@@ -841,7 +914,7 @@
         <div class="recipient">→ Jonathan</div>
         <h3>Insamling underskrifter till DN II</h3>
         <span class="speaker-label speaker-lotten">♕ Lotten:</span>
-        <blockquote style="border-left-color: #502846;">Fick just godkännande från min moster att använda hennes namn.</blockquote>
+        <blockquote style="border-left-color: var(--aubergine);">Fick just godkännande från min moster att använda hennes namn.</blockquote>
       </div>
 
       <div class="card card--jonathan left">
@@ -871,7 +944,7 @@
     <div class="cards-container">
       <div class="card card--shared card--highlight right" style="width: calc(50% + 40px); max-width: 520px;">
         <h3>Publicerat</h3>
-        <blockquote style="border-left-color: #D4A853; font-size: 1.05rem;">Vi vädjar om värdighet i hanteringen av Estonia.</blockquote>
+        <blockquote style="border-left-color: var(--gold); font-size: 1.05rem;">Vi vädjar om värdighet i hanteringen av Estonia.</blockquote>
         <p>Dagens Nyheter publicerar artikeln som insändare, signerad av Lotten Kalenius, Jonathan Lindström och ytterligare nio anhöriga.</p>
         <p class="micro">Tolv dagar efter första samtalet, utan att ha träffat varandra.</p>
       </div>

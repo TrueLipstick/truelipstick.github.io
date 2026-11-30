@@ -513,6 +513,19 @@ body {
   margin-top: 48px;
 }
 .foot p { margin: 0.3rem 0; }
+
+/* Fotnoten till BROTT!* i noderna */
+.fotnot-ref { color: inherit; text-decoration: none; }
+.fotnot-ref:hover, .fotnot-ref:focus-visible { text-decoration: underline; }
+.fotnot {
+  max-width: 1080px;
+  margin: 1.6rem auto 0;
+  padding: 0 32px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: var(--mauve);
+}
 .foot .sig {
   font-family: var(--sig);
   font-size: 1.05rem;
@@ -722,7 +735,7 @@ body {
     border-bottom: 1px solid var(--hairline);
   }
   .canvas-wrap { padding: 0 8px; }
-  .foot { padding-left: 10px; padding-right: 10px; }
+  .foot, .fotnot { padding-left: 10px; padding-right: 10px; }
 
   /* Behåll tvåkolumnsgrafen — K-spåret klistrat vänster, ryggraden höger.
      Kolumnerna krymper men ligger kvar sida vid sida, studsarna förblir
@@ -1007,7 +1020,7 @@ body {
 
           <div class="node brott" id="B1">
             <span class="brott-badge">01</span>
-            <span class="when">26 april 21:10</span> · <b>BROTT 1</b><br>
+            <span class="when">26 april 21:10</span> · <b>BROTT!<a class="fotnot-ref" href="#fotnot-brott" aria-label="fotnot: vad brott betyder här">*</a> 1</b><br>
             SOH frångår publicistisk praxis · står fast vid styrelsen slutreplik<br>
             • <span class="q">Folkvett är organ för föreningen Vetenskap och Folkbildning.<br>
             • [O]m Folkvett publicerar kritik mot föreningen så publiceras i samma nummer ett svar från styrelsen, som därmed får sista ordet.</span><br>(⛓️‍💥 Non sequitur)
@@ -1031,7 +1044,7 @@ body {
 
           <div class="node brott" id="B2">
             <span class="brott-badge">02</span>
-            <span class="when">27 april 12:40</span>  <b>BROTT 2</b><br>
+            <span class="when">27 april 12:40</span>  <b>BROTT!<a class="fotnot-ref" href="#fotnot-brott" aria-label="fotnot: vad brott betyder här">*</a> 2</b><br>
             SOH lyfter ut DK:s & LK:s artikel <b>helt</b> ur nr 1 
             · styrelsen = föreningen = Folkvett<br>
             · <span class="q">Dans och Lottens text [ska] inte ingå</span><br>
@@ -1061,7 +1074,7 @@ body {
 
           <div class="node brott" id="B3">
             <span class="brott-badge">03</span>
-            <span class="when">28 april 16:55–17:18</span> · <b>BROTT 3</b><br>
+            <span class="when">28 april 16:55–17:18</span> · <b>BROTT!<a class="fotnot-ref" href="#fotnot-brott" aria-label="fotnot: vad brott betyder här">*</a> 3</b><br>
             Telefonsamtal · SOH & LK · 23 min<br>SOH → LK: <span class="q">Allt är SKIT!</span><br>
             DK → LK: <span class="q">Har du pratat med honom?</span><br>
             LK → DK: <span class="q">Vet inte om prata är ordet så mycket som att försöka parera attacker</span>
@@ -1069,14 +1082,14 @@ body {
 
           <div class="node brott" id="B4">
             <span class="brott-badge">04</span>
-            <span class="when">3 maj kväll</span> · <b>BROTT 4</b><br>
+            <span class="when">3 maj kväll</span> · <b>BROTT!<a class="fotnot-ref" href="#fotnot-brott" aria-label="fotnot: vad brott betyder här">*</a> 4</b><br>
             <b>Exkludering</b> efter ett för DK & LK okänt styrelsemöte · SL4 &amp; SL5 reserverade sig
             · Beslut utan underlag, utan motivering, meddelat via privat gmail
           </div>
 
           <div class="node brott" id="B5">
             <span class="brott-badge">05</span>
-            <span class="when">3 maj kväll</span> · <b>BROTT 5</b><br>
+            <span class="when">3 maj kväll</span> · <b>BROTT!<a class="fotnot-ref" href="#fotnot-brott" aria-label="fotnot: vad brott betyder här">*</a> 5</b><br>
             Behörigheter dras in några minuter senare · wp-admin, medlemsportal · orelaterade till redaktionsarbetet
           </div>
 
@@ -1090,6 +1103,8 @@ body {
         </div><!-- /spine -->
       </div><!-- /graph -->
     </div><!-- /canvas-wrap -->
+
+    <p class="fotnot" id="fotnot-brott">* Det vill säga ”brott” mot gängse process, etablerad praxis och/eller sunt förnuft.</p>
 
     <!-- ============ EFTERORD: gulnad boksida (Kafka, Processen) ============ -->
     <div class="afterword">

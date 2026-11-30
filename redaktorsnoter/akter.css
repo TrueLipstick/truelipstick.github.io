@@ -85,16 +85,14 @@
 .clipping {
   background: var(--paper-warm);
   border: 1px solid var(--hairline);
-  outline: 0.6rem solid var(--paper-frame);
+  outline: 0.6rem solid var(--surface);
   box-shadow: 0 6px 24px rgba(var(--photo-shadow), 0.2);
   padding: 1.6rem 1.5rem 1.4rem;
   margin: 1.2rem 0.6rem 3rem;
   transform: rotate(-0.8deg);
   color: var(--ink);
 }
-@media (prefers-color-scheme: dark) {
-  .clipping { outline-color: var(--surface); }
-}
+:root[data-theme="light"] .clipping { outline-color: var(--paper-frame); }
 .clipping .masthead-mini {
   font-family: var(--mono);
   font-size: 0.68rem;
@@ -370,14 +368,17 @@
   max-width: 26rem;
   margin: -2.2rem 0.4rem 3rem auto;
   padding: 0.6rem 0.6rem 0.7rem;
-  background: var(--paper-frame);
+  background: var(--surface);
   box-shadow: 0 6px 22px rgba(var(--photo-shadow), 0.24);
   transform: rotate(1.4deg);
 }
-@media (prefers-color-scheme: dark) {
-  .screen { background: var(--surface); }
-}
+:root[data-theme="light"] .screen { background: var(--paper-frame); }
 .screen img { display: block; width: 100%; height: auto; }
+/* Skärmdumpar i två versioner: den mörka (.tema-mork) syns som standard,
+   den ljusa (.tema-ljus) när besökaren har valt ljust läge. */
+.screen .tema-ljus { display: none; }
+:root[data-theme="light"] .screen .tema-mork { display: none; }
+:root[data-theme="light"] .screen .tema-ljus { display: block; }
 .screen .standin { position: relative; margin: 0.5rem 0; }
 .screen .standin img { border: 1px dashed var(--mauve); }
 .screen .standin-label {

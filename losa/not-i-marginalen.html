@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../tema.js"></script>
 <meta name="robots" content="noindex">
 <title>När SOH föreslår att stryka en formulering om ”socialdemokratiskt hyckleri”</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,9 +106,12 @@
   .ph:last-child{transform:rotate(1.5deg);}
   .ph:hover{transform:rotate(0) translateY(-2px);box-shadow:0 12px 30px rgba(var(--photo-shadow),.18);}
   .ph img{display:block;width:100%;height:auto;}
-  .ph figcaption{font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--ink);
+  /* Polaroidkanten är alltid ljus, så bildtexten är mörk i båda lägena. */
+  .ph figcaption{font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--aubergine);
     padding:.6rem .25rem .55rem;line-height:1.5;}
-  .ph figcaption em{display:block;font-style:normal;color:var(--slate);font-size:.61rem;margin-top:.12rem;}
+  :root[data-theme="light"] .ph figcaption{color:var(--ink);}
+  .ph figcaption em{display:block;font-style:normal;color:var(--aubergine);opacity:.72;font-size:.61rem;margin-top:.12rem;}
+  :root[data-theme="light"] .ph figcaption em{color:var(--slate);opacity:1;}
   @media (prefers-reduced-motion:reduce){.ph{transition:none;}}
 
   footer{margin-top:3rem;font-family:"IBM Plex Mono",monospace;font-size:.72rem;

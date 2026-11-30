@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <script src="../tema.js"></script>
+  <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex">
   <title>Kommentarsfältet, 10 april 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,14 +14,12 @@
   <script data-goatcounter="https://truelipstick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <style>
     :root {
-      --ok: #4f7a60;  /* ej i global style.css — definieras lokalt */
+      --ok: #7ab894;  /* sidans egen nyans, går före style.css:s --ok */
       --col: 42rem;              /* läskolumn, mobil-först */
       --col-read: 52rem;         /* bredare läskolumn på dator */
       --col-outer: 64rem;        /* yttre container: tidslinjen får full bredd */
     }
-    @media (prefers-color-scheme: dark) {
-      :root { --ok: #7ab894; }
-    }
+    :root[data-theme="light"] { --ok: #4f7a60; }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
@@ -241,16 +240,14 @@
     .cc-chip {
       font-family: var(--mono);
       font-size: .63rem;
-      color: var(--aubergine);
+      color: var(--mauve);
       border: 1px solid var(--hairline);
       border-radius: 2px;
       padding: .04rem .38rem;
       letter-spacing: .04em;
       vertical-align: middle;
     }
-    @media (prefers-color-scheme: dark) {
-      .cc-chip { color: var(--mauve); }
-    }
+    :root[data-theme="light"] .cc-chip { color: var(--aubergine); }
     .cc-time {
       font-family: var(--mono);
       font-size: .68rem;

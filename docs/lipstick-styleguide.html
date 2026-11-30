@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../tema.js"></script>
 <meta name="robots" content="noindex">
 <title>Stilguide · The Lipstick Web</title>
 <script data-goatcounter="https://truelipstick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -12,7 +13,28 @@
 
 <style>
   :root {
-    /* ── Ljust läge (Malcolm-palett) ───────────────── */
+    color-scheme: dark;
+
+    /* ── Mörkt läge (Malcolm-palett), standard ─────── */
+    --paper:      #160f1c;
+    --paper-warm: #1c1424;
+    --surface:    #201829;
+    --ink:        #f0e8f2;
+    --mauve:      #c4a8c0;
+    --rouge:      #e35d76;
+    --rouge-deep: #f2899e;
+    --hairline:   #362440;
+    --aubergine:  #502846;   /* Malcolm-signatur, samma i båda lägena; kan finjusteras per läge senare */
+
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body:    'Newsreader', Georgia, serif;
+    --font-mono:    'IBM Plex Mono', 'SF Mono', Menlo, monospace;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+
+    /* ── Ljust läge (Malcolm-palett), besökarens val ─ */
     --paper:      #f3ede0;
     --paper-warm: #ece4cf;
     --surface:    #faf6ed;
@@ -21,26 +43,6 @@
     --rouge:      #a61c3a;
     --rouge-deep: #781328;
     --hairline:   #dcd0bc;
-    --aubergine:  #502846;   /* Malcolm-signatur */
-
-    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-    --font-body:    'Newsreader', Georgia, serif;
-    --font-mono:    'IBM Plex Mono', 'SF Mono', Menlo, monospace;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      /* ── Mörkt läge (Malcolm-palett) ─────────────── */
-      --paper:      #160f1c;
-      --paper-warm: #1c1424;
-      --surface:    #201829;
-      --ink:        #f0e8f2;
-      --mauve:      #c4a8c0;
-      --rouge:      #e35d76;
-      --rouge-deep: #f2899e;
-      --hairline:   #362440;
-      /* --aubergine bevaras; kan finjusteras per läge senare */
-    }
   }
 
   * { box-sizing: border-box; }
@@ -303,6 +305,34 @@
     text-align: center;
   }
   footer .sig { color: var(--rouge); }
+
+  /* ── Temaknapp ──────────────────────────────────── */
+  /* Lokal kopia av .tema-knapp i style.css, som den här sidan inte
+     länkar. Knappen läggs in av tema.js. */
+  .tema-knapp {
+    position: absolute;
+    top: calc(0.6rem + env(safe-area-inset-top, 0px));
+    right: calc(0.75rem + env(safe-area-inset-right, 0px));
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0;
+    padding: 0.3rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    line-height: 1.3;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mauve);
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: 99px;
+    cursor: pointer;
+    transition: color 0.18s ease, border-color 0.18s ease;
+  }
+  .tema-knapp:hover { color: var(--rouge); border-color: var(--rouge); }
+  @media print { .tema-knapp { display: none; } }
 </style>
 </head>
 

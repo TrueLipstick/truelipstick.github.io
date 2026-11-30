@@ -16,7 +16,8 @@ Ett litet statiskt hem på nätet för kurerade tankar. Inga ramverk, ingen bygg
 
 Detta är inte förhandlingsbart, det ska sitta från start på allt som läggs till.
 
-- **Ljust och mörkt läge.** Varje sida ska vara läsbar i båda. Temat följer skärmens inställning automatiskt via `prefers-color-scheme`, ingen knapp behövs. Båda paletterna bor som tokens i `style.css` (`:root` för ljust, `@media (prefers-color-scheme: dark)` för mörkt). Hårdkoda aldrig en färg i en sida, använd alltid en token, annars går den sönder i ett av lägena.
+- **Mörkt läge som standard, ljust som val.** Varje sida ska vara läsbar i båda. Hela väven är mörk för alla besökare, oavsett skärmens inställning, och en knapp uppe till höger byter till ljust. Valet sparas hos besökaren och gäller på alla sidor. Båda paletterna bor som tokens i `style.css`: mörkt på `:root`, ljust under `:root[data-theme="light"]`. En sidas egna färgregler följer samma mönster, med de mörka värdena som bas och de ljusa under `:root[data-theme="light"] …`. Hårdkoda aldrig en färg i en sida, använd alltid en token, annars går den sönder i ett av lägena.
+- **Varje sida laddar `tema.js`.** En rad i `<head>`, direkt efter `viewport`-raden och före stilmallarna, med rätt relativ sökväg: `<script src="../tema.js"></script>` i en kategorimapp, `../../tema.js` en nivå längre ned. Skriptet sätter rätt läge innan sidan ritas, så att den inte blinkar, och lägger in knappen. En artefakt i en iframe laddar också `tema.js`; den följer valet men får ingen egen knapp. Mallarna har raden redan.
 - **Oberoende mobil- och datorvy.** Allt ska fungera lika väl på telefon som på skärm. Layouten är flytande (`clamp()`, `max-width`, `viewport`-meta), ingen fast pixelbredd. Inbäddade artefakter ska också tåla en smal vy; sätt en rimlig `height` på iframen och låt bredden vara 100 %.
 
 ## Struktur
@@ -24,7 +25,8 @@ Detta är inte förhandlingsbart, det ska sitta från start på allt som läggs 
 ```
 truelipstick.github.io/
 ├── index.html              landningssidan "💄 The Lipstick Web"
-├── style.css               delad stilmall (alla tokens i :root)
+├── style.css               delad stilmall (alla tokens i :root, ljust läge i :root[data-theme="light"])
+├── tema.js                 mörkt läge som standard, knappen till ljust; laddas i varje sidas <head>
 ├── .nojekyll               stänger av Jekyll, krävs för rena statiska sajter
 ├── vardagsobservationer/
 │   └── index.html          kategorisida (lista av inlägg)

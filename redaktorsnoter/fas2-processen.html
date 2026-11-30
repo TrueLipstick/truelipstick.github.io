@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../tema.js"></script>
 <meta name="robots" content="noindex">
 <title>Processen: en redaktionell kronologi</title>
 <!--
@@ -16,21 +17,22 @@
 -->
 <style>
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  /* TheLipstickWeb-palett (Malcolm-revision), ljust läge — bevarad från v1 */
-  --paper:       #f3ede0;
-  --paper-warm:  #ece4cf;
-  --surface:     #faf6ed;
-  --ink:         #1a1020;
-  --mauve:       #7a5870;
-  --rouge:       #a61c3a;
-  --rouge-deep:  #781328;
-  --hairline:    #dcd0bc;
+  /* TheLipstickWeb-palett (Malcolm-revision), mörkt läge som standard.
+     Ljusa värden i blocket nedanför. */
+  --paper:       #160f1c;
+  --paper-warm:  #1c1424;
+  --surface:     #201829;
+  --ink:         #f0e8f2;
+  --mauve:       #c4a8c0;
+  --rouge:       #e35d76;
+  --rouge-deep:  #f2899e;
+  --hairline:    #362440;
   --aubergine:   #502846;
 
   /* Diagram-specifika semantiska tokens (designspec) */
-  --ok:          #b5a48a;   /* korrekt agerande — gammalt pergament */
+  --ok:          #6e5f4a;   /* korrekt agerande — gammalt pergament */
   --ok-stroke:   #8a7a5e;
   --brott:       var(--rouge);
   --brott-text:  #f0e8f2;
@@ -44,28 +46,26 @@
   --mono:    'IBM Plex Mono', ui-monospace, monospace;
   --sig:     'Italiana', Georgia, serif;
 
-  --line: rgba(122, 88, 112, 0.55);   /* flödeslinje (mauve) */
+  --line: rgba(196, 168, 192, 0.5);   /* flödeslinje (mauve) */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper:      #160f1c;
-    --paper-warm: #1c1424;
-    --surface:    #201829;
-    --ink:        #f0e8f2;
-    --mauve:      #c4a8c0;
-    --rouge:      #e35d76;
-    --rouge-deep: #f2899e;
-    --hairline:   #362440;
+/* Ljust läge, besökarens val (data-theme="light" via tema.js).
+   Paletten bevarad från v1; bara tokens som skiljer sig från mörkt läge. */
+:root[data-theme="light"] {
+  color-scheme: light;
 
-    --ok:          #6e5f4a;
-    --ok-stroke:   #8a7a5e;
-    --brott-text:  #f0e8f2;
-    --beslut:      #c9a84c;
-    --lucka-text:  #f0e8f2;
+  --paper:       #f3ede0;
+  --paper-warm:  #ece4cf;
+  --surface:     #faf6ed;
+  --ink:         #1a1020;
+  --mauve:       #7a5870;
+  --rouge:       #a61c3a;
+  --rouge-deep:  #781328;
+  --hairline:    #dcd0bc;
 
-    --line: rgba(196, 168, 192, 0.5);
-  }
+  --ok:          #b5a48a;
+
+  --line: rgba(122, 88, 112, 0.55);
 }
 
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Italiana&display=swap');
@@ -306,13 +306,13 @@ body {
   border: 2px solid var(--beslut);
   background: radial-gradient(
     ellipse at center,
-    color-mix(in srgb, var(--beslut) 14%, var(--surface)) 0%,
-    color-mix(in srgb, var(--beslut) 22%, var(--surface)) 100%
+    color-mix(in srgb, var(--beslut) 16%, var(--surface)) 0%,
+    color-mix(in srgb, var(--beslut) 8%, var(--surface)) 100%
   );
   box-shadow:
-    inset 0 0 14px color-mix(in srgb, var(--beslut) 18%, transparent),
-    0 0 0 4px       color-mix(in srgb, var(--beslut) 14%, transparent),
-    0 0 0 10px      color-mix(in srgb, var(--rouge) 8%,  transparent);
+    inset 0 0 18px color-mix(in srgb, var(--beslut) 22%, transparent),
+    0 0 0 4px       color-mix(in srgb, var(--beslut) 18%, transparent),
+    0 0 0 12px      color-mix(in srgb, var(--rouge) 12%, transparent);
 }
 .node.start-bo .start-icon {
   display: block;
@@ -323,7 +323,7 @@ body {
 }
 .node.start-bo .when { color: color-mix(in srgb, var(--ink) 60%, transparent); }
 .start-link {
-  color: color-mix(in srgb, var(--rouge) 78%, var(--ink));
+  color: color-mix(in srgb, var(--rouge) 70%, #f0e8f2);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
@@ -334,20 +334,22 @@ body {
 .start-link:focus-visible { color: var(--rouge-deep); }
 .start-link:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; border-radius: 2px; }
 
-@media (prefers-color-scheme: dark) {
-  .node.start-bo {
-    background: radial-gradient(
-      ellipse at center,
-      color-mix(in srgb, var(--beslut) 16%, var(--surface)) 0%,
-      color-mix(in srgb, var(--beslut) 8%, var(--surface)) 100%
-    );
-    box-shadow:
-      inset 0 0 18px color-mix(in srgb, var(--beslut) 22%, transparent),
-      0 0 0 4px       color-mix(in srgb, var(--beslut) 18%, transparent),
-      0 0 0 12px      color-mix(in srgb, var(--rouge) 12%, transparent);
-  }
-  .start-link { color: color-mix(in srgb, var(--rouge) 70%, #f0e8f2); }
+/* Ljust läge, besökarens val. Hover/fokus upprepas så att de vinner
+   över den ljusa grundfärgen precis som förut. */
+:root[data-theme="light"] .node.start-bo {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--beslut) 14%, var(--surface)) 0%,
+    color-mix(in srgb, var(--beslut) 22%, var(--surface)) 100%
+  );
+  box-shadow:
+    inset 0 0 14px color-mix(in srgb, var(--beslut) 18%, transparent),
+    0 0 0 4px       color-mix(in srgb, var(--beslut) 14%, transparent),
+    0 0 0 10px      color-mix(in srgb, var(--rouge) 8%,  transparent);
 }
+:root[data-theme="light"] .start-link { color: color-mix(in srgb, var(--rouge) 78%, var(--ink)); }
+:root[data-theme="light"] .start-link:hover,
+:root[data-theme="light"] .start-link:focus-visible { color: var(--rouge-deep); }
 
 /* korrekt agerande — pergament */
 .node.ok {
@@ -511,11 +513,9 @@ body {
   letter-spacing: 0.01em;
   margin-top: 12px;
 }
-.foot .sig .malcolm { color: #502846; }
+.foot .sig .malcolm { color: #AA88A4; }
 .foot .sig .futaba  { color: var(--mauve); font-family: var(--mono); font-size: 0.78rem; }
-@media (prefers-color-scheme: dark) {
-  .foot .sig .malcolm { color: #AA88A4; }
-}
+:root[data-theme="light"] .foot .sig .malcolm { color: #502846; }
 
 /* ---------- Efterord: gulnad boksida (Kafka, Processen) ---------- */
 /* Malcolms spec: en fysisk boksida från en annan tid. Den motstår mörkt
@@ -555,7 +555,8 @@ body {
     radial-gradient(120% 120% at 42% 38%,
       #ede0bb 0%, #e8d5aa 52%, #d4bf92 100%);
   border-radius: 2px;
-  box-shadow: 3px 4px 12px rgba(80, 40, 70, 0.25);
+  /* boksidan förblir varm och ljus även i mörkt läge; skuggan förstärks */
+  box-shadow: 3px 4px 18px rgba(0, 0, 0, 0.5);
   filter: contrast(1.05) brightness(0.97);
   display: flex;
   flex-direction: column;
@@ -682,11 +683,9 @@ body {
   opacity: 0.7;
 }
 
-/* Mörkt läge: boksidan förblir varm och ljus, men skuggan förstärks. */
-@media (prefers-color-scheme: dark) {
-  .book-page {
-    box-shadow: 3px 4px 18px rgba(0, 0, 0, 0.5);
-  }
+/* Ljust läge, besökarens val: mjukare, aubergine-tonad skugga. */
+:root[data-theme="light"] .book-page {
+  box-shadow: 3px 4px 12px rgba(80, 40, 70, 0.25);
 }
 
 /* ---------- SVG path-stilar ---------- */
@@ -756,6 +755,33 @@ body {
 .crumbs a { color: var(--rouge); text-decoration: none; }
 .crumbs a:hover { color: var(--rouge-deep); }
 .crumbs span { color: var(--mauve); margin: 0 0.5em; }
+
+/* Temaknapp (lokal kopia av .tema-knapp i style.css, av samma skäl).
+   Knappen läggs in av tema.js. */
+.tema-knapp {
+  position: absolute;
+  top: calc(0.6rem + env(safe-area-inset-top, 0px));
+  right: calc(0.75rem + env(safe-area-inset-right, 0px));
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0.3rem 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mauve);
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 99px;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.tema-knapp:hover { color: var(--rouge); border-color: var(--rouge); }
+@media print { .tema-knapp { display: none; } }
 </style>
 <script data-goatcounter="https://truelipstick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>

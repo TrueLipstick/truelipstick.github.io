@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../tema.js"></script>
   <title>Vad som FASTNÅDE · 💄 The Lipstick Web</title>
   <meta name="description" content="Arton punkter, ett ”och” och 258 000 tecken tankar.">
   <link rel="stylesheet" href="../style.css">
@@ -157,12 +158,10 @@
 
     /* Tankemolnet: en halvgenomskinlig vit yta med luddiga kanter bakom
        allt hon tänkte. Vitt är här --paper-frame, sajtens ljusaste ton.
-       Mot det ljusa pappret behövs mer täckning för att molnet ska synas;
-       mot det mörka räcker en tunn slöja, 85 % genomskinlig. */
-    .samtal { --tankemoln: color-mix(in srgb, var(--paper-frame) 70%, transparent); }
-    @media (prefers-color-scheme: dark) {
-      .samtal { --tankemoln: color-mix(in srgb, var(--paper-frame) 15%, transparent); }
-    }
+       Mot det mörka pappret räcker en tunn slöja, 85 % genomskinlig;
+       mot det ljusa behövs mer täckning för att molnet ska synas. */
+    .samtal { --tankemoln: color-mix(in srgb, var(--paper-frame) 15%, transparent); }
+    :root[data-theme="light"] .samtal { --tankemoln: color-mix(in srgb, var(--paper-frame) 70%, transparent); }
     .tanke > div {
       position: relative;
       isolation: isolate;

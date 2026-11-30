@@ -58,7 +58,7 @@ Vem som gör vad är mindre viktigt än att det blir gjort. Om du själv vill sk
 
 ## 🔒 Den gyllene regeln (den här är inte mjuk)
 
-En sak är inte ett förslag. Allt formspråk — färger, typsnitt — bor i `style.css`, under `:root` för ljust läge och `@media (prefers-color-scheme: dark)` för mörkt. Hårdkoda **aldrig** en färg eller ett typsnitt i en enskild sida; använd alltid en token. Varje sida ska fungera i både ljust och mörkt läge, och i både mobil- och datorvy. Det är krav, för annars går sidan sönder i ett av lägena utan att någon märker det förrän det är för sent.
+En sak är inte ett förslag. Allt formspråk, färger och typsnitt, bor i `style.css`: mörkt läge på `:root`, för det är vad alla besökare möter först, och ljust läge under `:root[data-theme="light"]`. Varje sida laddar `tema.js` i `<head>`, och det är det som minns besökarens val och lägger in knappen som byter till ljust. Hårdkoda **aldrig** en färg eller ett typsnitt i en enskild sida; använd alltid en token. Varje sida ska fungera i både mörkt och ljust läge, och i både mobil- och datorvy. Det är krav, för annars går sidan sönder i ett av lägena utan att någon märker det förrän det är för sent.
 
 Det är den enda hårda regeln i hela resan. Resten är väg.
 

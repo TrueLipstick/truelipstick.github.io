@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="../tema.js"></script>
 <meta name="robots" content="noindex">
 <title>Två spår, en blindspot</title>
 <!--
@@ -24,26 +25,30 @@
   /* Signatur-typsnitt (Italiana laddas via länk ovan) */
   --sig:     'Italiana', Georgia, serif;
 
-  /* --- Diagram-tokens, harmoniserade mot fas2:s pergamentpalett --- */
+  /* --- Diagram-tokens, harmoniserade mot fas2:s pergamentpalett ---
+     Mörkt läge är standard; bas-paletten ärvs från ../style.css och bara
+     diagram-tokens sätts här. Kanten blandas mot --ink, som i mörkt läge
+     är ljus, så kanten blir ljusare än ytan, precis som fas2:s
+     BROTT/lucka-noder. Ljusa värden i blocket nedanför. */
 
   /* Spår B — Styrelsen + SOH (carmine-tråd) */
-  --spara:           color-mix(in srgb, #db2777 8%, var(--surface));   /* knappt rosatonat pergament */
-  --spara-stroke:    color-mix(in srgb, #db2777 62%, var(--ink));      /* dämpad carmine-kant */
+  --spara:           color-mix(in srgb, #f472b6 14%, var(--surface));
+  --spara-stroke:    color-mix(in srgb, #f472b6 70%, var(--ink));
   --spara-text:      var(--ink);
 
   /* Spår A — Redaktionen, DK + LK (sage-tråd) */
-  --sparb:           color-mix(in srgb, #059669 8%, var(--surface));
-  --sparb-stroke:    color-mix(in srgb, #059669 60%, var(--ink));
+  --sparb:           color-mix(in srgb, #34d399 13%, var(--surface));
+  --sparb-stroke:    color-mix(in srgb, #34d399 66%, var(--ink));
   --sparb-text:      var(--ink);
 
   /* SMS-noder (blå tråd) */
-  --sms-bg:          color-mix(in srgb, #0284c7 7%, var(--surface));
-  --sms-stroke:      color-mix(in srgb, #0284c7 58%, var(--ink));
+  --sms-bg:          color-mix(in srgb, #38bdf8 12%, var(--surface));
+  --sms-stroke:      color-mix(in srgb, #38bdf8 64%, var(--ink));
   --sms-text:        var(--ink);
 
   /* Markör: SYNK + KONVERGENS (amber tråd — den enda som får vara varmast) */
-  --markor-bg:       color-mix(in srgb, #d97706 12%, var(--surface));
-  --markor-stroke:   color-mix(in srgb, #d97706 70%, var(--ink));
+  --markor-bg:       color-mix(in srgb, #fbbf24 16%, var(--surface));
+  --markor-stroke:   color-mix(in srgb, #fbbf24 72%, var(--ink));
   --markor-text:     var(--ink);
 
   /* Tidsaxel-badge — neutralast av alla, ren pergament */
@@ -52,47 +57,35 @@
   --axel-text:       var(--mauve);
 
   /* Kontext-not (avriven anteckningslapp — se Fråga 2) */
-  --banner-bg:       color-mix(in srgb, #d97706 6%, var(--paper-warm));
+  --banner-bg:       color-mix(in srgb, #fbbf24 8%, var(--paper-warm));
   --banner-stroke:   var(--hairline);
 
   /* Kopplingslinjer — behåll svag färgning, sänk opacitet ytterligare */
+  --line-spara:      color-mix(in srgb, #f472b6 45%, transparent);
+  --line-sparb:      color-mix(in srgb, #34d399 45%, transparent);
+  --line-synk:       color-mix(in srgb, #fbbf24 52%, transparent);
+}
+
+/* Ljust läge, besökarens val (data-theme="light" via tema.js).
+   Bara de diagram-tokens som skiljer sig från mörkt läge. */
+:root[data-theme="light"] {
+  --spara:           color-mix(in srgb, #db2777 8%, var(--surface));   /* knappt rosatonat pergament */
+  --spara-stroke:    color-mix(in srgb, #db2777 62%, var(--ink));      /* dämpad carmine-kant */
+
+  --sparb:           color-mix(in srgb, #059669 8%, var(--surface));
+  --sparb-stroke:    color-mix(in srgb, #059669 60%, var(--ink));
+
+  --sms-bg:          color-mix(in srgb, #0284c7 7%, var(--surface));
+  --sms-stroke:      color-mix(in srgb, #0284c7 58%, var(--ink));
+
+  --markor-bg:       color-mix(in srgb, #d97706 12%, var(--surface));
+  --markor-stroke:   color-mix(in srgb, #d97706 70%, var(--ink));
+
+  --banner-bg:       color-mix(in srgb, #d97706 6%, var(--paper-warm));
+
   --line-spara:      color-mix(in srgb, #db2777 40%, transparent);
   --line-sparb:      color-mix(in srgb, #059669 40%, transparent);
   --line-synk:       color-mix(in srgb, #d97706 50%, transparent);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* bas-palett ärvs från ../style.css; bara diagram-tokens överskrivs här.
-       Samma color-mix-princip som ljust läge — kanten blir ljusare än ytan
-       (blandas mot --ink som nu är ljus), precis som fas2:s BROTT/lucka-noder. */
-    --spara:           color-mix(in srgb, #f472b6 14%, var(--surface));
-    --spara-stroke:    color-mix(in srgb, #f472b6 70%, var(--ink));
-    --spara-text:      var(--ink);
-
-    --sparb:           color-mix(in srgb, #34d399 13%, var(--surface));
-    --sparb-stroke:    color-mix(in srgb, #34d399 66%, var(--ink));
-    --sparb-text:      var(--ink);
-
-    --sms-bg:          color-mix(in srgb, #38bdf8 12%, var(--surface));
-    --sms-stroke:      color-mix(in srgb, #38bdf8 64%, var(--ink));
-    --sms-text:        var(--ink);
-
-    --markor-bg:       color-mix(in srgb, #fbbf24 16%, var(--surface));
-    --markor-stroke:   color-mix(in srgb, #fbbf24 72%, var(--ink));
-    --markor-text:     var(--ink);
-
-    --axel-bg:         var(--paper-warm);
-    --axel-stroke:     var(--hairline);
-    --axel-text:       var(--mauve);
-
-    --banner-bg:       color-mix(in srgb, #fbbf24 8%, var(--paper-warm));
-    --banner-stroke:   var(--hairline);
-
-    --line-spara:      color-mix(in srgb, #f472b6 45%, transparent);
-    --line-sparb:      color-mix(in srgb, #34d399 45%, transparent);
-    --line-synk:       color-mix(in srgb, #fbbf24 52%, transparent);
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -193,7 +186,8 @@ body {
     57% 6px, 67% 2px, 77% 7px, 87% 1px, 95% 5px, 100% 0,
     100% 100%, 0% 100%
   );
-  box-shadow: 2px 3px 10px rgba(80, 40, 70, 0.18);
+  /* lappen motstår mörkret, ett gammalt papper lyser; bara skuggan förstärks */
+  box-shadow: 2px 3px 14px rgba(0, 0, 0, 0.45);
 }
 .kontext-note::before {           /* pappersnoise, exakt som book-page */
   content: "";
@@ -237,10 +231,7 @@ body {
   font-weight: 600;
   color: color-mix(in srgb, var(--rouge) 60%, #2a2535);
 }
-@media (prefers-color-scheme: dark) {
-  /* lappen motstår mörkret — ett gammalt papper lyser; bara skuggan förstärks */
-  .kontext-note { box-shadow: 2px 3px 14px rgba(0, 0, 0, 0.45); }
-}
+:root[data-theme="light"] .kontext-note { box-shadow: 2px 3px 10px rgba(80, 40, 70, 0.18); }
 
 /* ---------- Shell & sidebar ---------- */
 .shell {
@@ -482,7 +473,7 @@ body {
 .konv-arr {
   font-size: 0.7rem;
   line-height: 1;
-  color: color-mix(in srgb, var(--rouge) 55%, var(--markor-stroke));
+  color: color-mix(in srgb, var(--rouge) 45%, var(--markor-stroke));
   opacity: 0.7;
 }
 
@@ -593,27 +584,28 @@ a.konv-node {
   /* Solid (ej streckad) — nestets slutna ytterskikt */
   border: 2px solid var(--markor-stroke);
 
-  /* Amber centrum → rouge vid kanterna */
+  /* Amber centrum → mörk rouge vid kanterna (mörkt läge: getingbo-uttrycket
+     mörknar och intensifieras; det ljusa står i blocket längre ned) */
   background: radial-gradient(
     ellipse at center,
     var(--markor-bg) 0%,
-    color-mix(in srgb, var(--markor-bg) 72%, var(--rouge)) 100%
+    color-mix(in srgb, var(--markor-bg) 55%, #3b0a23) 100%
   );
 
   /* Tre box-shadow-ringar: inre glöd, amber-halo, rouge-corona */
   box-shadow:
-    inset 0 0 14px color-mix(in srgb, var(--markor-stroke) 16%, transparent),
-    0 0 0 4px       color-mix(in srgb, var(--markor-stroke) 12%, transparent),
-    0 0 0 10px      color-mix(in srgb, var(--rouge) 9%,          transparent);
+    inset 0 0 20px color-mix(in srgb, var(--markor-stroke) 22%, transparent),
+    0 0 0 4px       color-mix(in srgb, var(--markor-stroke) 18%, transparent),
+    0 0 0 12px      color-mix(in srgb, var(--rouge) 13%,         transparent);
 }
 
 .node.markor.konv-node:hover,
 .node.markor.konv-node:focus-visible {
   transform: translateY(-2px);
   box-shadow:
-    inset 0 0 18px color-mix(in srgb, var(--markor-stroke) 22%, transparent),
-    0 0 0 4px       color-mix(in srgb, var(--markor-stroke) 22%, transparent),
-    0 0 0 14px      color-mix(in srgb, var(--rouge) 16%,         transparent);
+    inset 0 0 26px color-mix(in srgb, var(--markor-stroke) 30%, transparent),
+    0 0 0 4px       color-mix(in srgb, var(--markor-stroke) 28%, transparent),
+    0 0 0 16px      color-mix(in srgb, var(--rouge) 20%,         transparent);
 }
 .node.markor.konv-node:focus-visible {
   outline: 3px solid var(--rouge);
@@ -646,7 +638,7 @@ a.konv-node {
   font-size: 0.72rem;
   font-style: italic;
   letter-spacing: 0.01em;
-  color: color-mix(in srgb, var(--rouge) 75%, var(--markor-stroke));
+  color: color-mix(in srgb, var(--rouge) 65%, #fbbf24);
   display: block;
 }
 .konv-lead::after {
@@ -655,32 +647,31 @@ a.konv-node {
   opacity: 0.8;
 }
 
-/* Dark mode — getingbo-uttrycket mörknar och intensifieras */
-@media (prefers-color-scheme: dark) {
-  .node.markor.konv-node {
-    background: radial-gradient(
-      ellipse at center,
-      var(--markor-bg) 0%,
-      color-mix(in srgb, var(--markor-bg) 55%, #3b0a23) 100%
-    );
-    box-shadow:
-      inset 0 0 20px color-mix(in srgb, var(--markor-stroke) 22%, transparent),
-      0 0 0 4px       color-mix(in srgb, var(--markor-stroke) 18%, transparent),
-      0 0 0 12px      color-mix(in srgb, var(--rouge) 13%,         transparent);
-  }
-  .node.markor.konv-node:hover,
-  .node.markor.konv-node:focus-visible {
-    box-shadow:
-      inset 0 0 26px color-mix(in srgb, var(--markor-stroke) 30%, transparent),
-      0 0 0 4px       color-mix(in srgb, var(--markor-stroke) 28%, transparent),
-      0 0 0 16px      color-mix(in srgb, var(--rouge) 20%,         transparent);
-  }
-  .konv-lead {
-    color: color-mix(in srgb, var(--rouge) 65%, #fbbf24);
-  }
-  .konv-arr {
-    color: color-mix(in srgb, var(--rouge) 45%, var(--markor-stroke));
-  }
+/* Ljust läge, besökarens val: amber centrum → rouge vid kanterna,
+   mildare ringar */
+:root[data-theme="light"] .node.markor.konv-node {
+  background: radial-gradient(
+    ellipse at center,
+    var(--markor-bg) 0%,
+    color-mix(in srgb, var(--markor-bg) 72%, var(--rouge)) 100%
+  );
+  box-shadow:
+    inset 0 0 14px color-mix(in srgb, var(--markor-stroke) 16%, transparent),
+    0 0 0 4px       color-mix(in srgb, var(--markor-stroke) 12%, transparent),
+    0 0 0 10px      color-mix(in srgb, var(--rouge) 9%,          transparent);
+}
+:root[data-theme="light"] .node.markor.konv-node:hover,
+:root[data-theme="light"] .node.markor.konv-node:focus-visible {
+  box-shadow:
+    inset 0 0 18px color-mix(in srgb, var(--markor-stroke) 22%, transparent),
+    0 0 0 4px       color-mix(in srgb, var(--markor-stroke) 22%, transparent),
+    0 0 0 14px      color-mix(in srgb, var(--rouge) 16%,         transparent);
+}
+:root[data-theme="light"] .konv-lead {
+  color: color-mix(in srgb, var(--rouge) 75%, var(--markor-stroke));
+}
+:root[data-theme="light"] .konv-arr {
+  color: color-mix(in srgb, var(--rouge) 55%, var(--markor-stroke));
 }
 
 /* ---------- Footer ---------- */
@@ -701,11 +692,9 @@ a.konv-node {
   letter-spacing: 0.01em;
   margin-top: 12px;
 }
-.foot .sig .malcolm { color: #502846; }
+.foot .sig .malcolm { color: #AA88A4; }
 .foot .sig .futaba  { color: var(--mauve); font-family: var(--mono); font-size: 0.78rem; }
-@media (prefers-color-scheme: dark) {
-  .foot .sig .malcolm { color: #AA88A4; }
-}
+:root[data-theme="light"] .foot .sig .malcolm { color: #502846; }
 
 /* ---------- Responsivt ---------- */
 @media (max-width: 860px) {

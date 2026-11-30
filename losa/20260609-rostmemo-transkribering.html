@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<script src="../tema.js"></script>
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
 <title>Möte med Per Johan Råsmark · 9 juni 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,26 +17,28 @@
 <link rel="stylesheet" href="../style.css">
 <style>
 :root{
-  color-scheme:light dark;
-  /* Lokala alias mot den delade paletten i style.css */
+  color-scheme:dark;
+  /* Lokala alias mot den delade paletten i style.css.
+     --muted/--faint/--hair/--card/--hit följer de delade tokens i båda lägena. */
   --muted:var(--mauve); --faint:var(--mauve); --hair:var(--hairline);
-  --card:var(--surface); --mark:#f3e09a; --hit:var(--surface);
+  --card:var(--surface); --mark:#d6b455; --hit:var(--surface);
   --serif:var(--body);
   /* --mono och --ink ärvs direkt från style.css */
 }
-[data-spk="PJ"]{--c:#2f5d7c} [data-spk="LK"]{--c:#993b66}
-[data-spk="DK"]{--c:#356043} [data-spk="LA"]{--c:#8f5a16}
-@media (prefers-color-scheme:dark){
-  :root{
-    /* --muted/--faint/--hair/--card/--hit följer de delade dark-tokens automatiskt */
-    --mark:#d6b455;
-  }
-  [data-spk="PJ"]{--c:#82b2d8} [data-spk="LK"]{--c:#e58cb6}
-  [data-spk="DK"]{--c:#84c393} [data-spk="LA"]{--c:#d9a85f}
-  .spk-chip.on{color:var(--paper)}
-  .spk-chip.on .n{color:color-mix(in srgb, var(--paper) 65%, transparent)}
-  mark{color:#14181b}
+[data-spk="PJ"]{--c:#82b2d8} [data-spk="LK"]{--c:#e58cb6}
+[data-spk="DK"]{--c:#84c393} [data-spk="LA"]{--c:#d9a85f}
+/* Skrevs som mörka justeringar, men reglerna för .spk-chip.on och mark
+   längre ned har alltid vunnit över dem, i båda lägena. Kvar orörda. */
+.spk-chip.on{color:var(--paper)}
+.spk-chip.on .n{color:color-mix(in srgb, var(--paper) 65%, transparent)}
+mark{color:#14181b}
+/* Ljust läge, besökarens val (data-theme="light" via tema.js) */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --mark:#f3e09a;
 }
+:root[data-theme="light"] [data-spk="PJ"]{--c:#2f5d7c} :root[data-theme="light"] [data-spk="LK"]{--c:#993b66}
+:root[data-theme="light"] [data-spk="DK"]{--c:#356043} :root[data-theme="light"] [data-spk="LA"]{--c:#8f5a16}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}

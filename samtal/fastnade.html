@@ -286,25 +286,14 @@
       text-transform: uppercase;
       line-height: 1.1;
     }
-    /* "🐡?" är inskrivet efteråt, som en korrekturinsättning:
-       en v-pil efter sista ordet och tillägget skrivet för hand ovanför. */
+    /* Blåsfisken och "?" är tillagda efteråt, uppe till höger om sista
+       ordet, utan insättningstecken. */
     .stampel .insattning {
       position: relative;
       display: inline-block;
       width: 0.95em;
       height: 1em;
       font-size: clamp(1.3rem, 4.6vw, 2rem);   /* samma som .ord */
-    }
-    .stampel .insattning::before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      bottom: 0.78em;
-      width: 0.4em;
-      height: 0.4em;
-      border-right: 2px solid currentColor;
-      border-bottom: 2px solid currentColor;
-      transform: translateX(-50%) rotate(45deg);
     }
     .stampel .inskjutet {
       position: absolute;
@@ -319,6 +308,19 @@
       letter-spacing: 0;
       white-space: nowrap;
     }
+    /* Blåsfisken står rak i insättningen; bara frågetecknet är handskrivet. */
+    .stampel .fisk {
+      display: inline-block;
+      width: 1.35em;
+      height: 1.35em;
+      max-width: none;
+      vertical-align: -0.3em;
+      margin-right: 0.08em;
+    }
+
+    /* Ikonens källa, längst ner. */
+    .kalla { font-size: 0.78rem; color: var(--mauve); }
+    .kalla a { color: inherit; }
 
     /* Med JavaScript väntar stämpeln tills den syns. */
     .js .stampel:not(.synlig) { opacity: 0; }
@@ -522,7 +524,7 @@
 
     <p class="avslut">
       <span class="stampel" id="stampel">
-        <span class="ord">Inte mitt fel</span><span class="sr">,</span><span class="insattning"><span class="inskjutet" aria-hidden="true">🐡?</span><span class="sr">Futaba?</span></span><span class="sr">.</span>
+        <span class="ord">Inte mitt fel</span><span class="sr">,</span><span class="insattning"><span class="inskjutet" aria-hidden="true"><img class="fisk" src="img/blasfisk.png" alt="" width="256" height="256">?</span><span class="sr">Futaba?</span></span><span class="sr">.</span>
       </span>
     </p>
 
@@ -539,6 +541,7 @@
       </details>
 
       <p class="kolofon">Formgiven av <span class="agent">🧡 Claude, Back Pocket Sophomaniac</span> · <code>claude-opus-5-5</code> · 2026-11-29</p>
+      <p class="kalla"><a href="https://www.flaticon.com/free-icons/blowfish" title="blowfish icons">Blowfish icons created by Magnific - Flaticon</a></p>
     </footer>
 
   </main>

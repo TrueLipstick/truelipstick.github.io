@@ -6,6 +6,8 @@
 > **Levererat av**: 🦚 Greve Malcolm, 2026-06-15
 > **Implementeras av**: 🐡 Futaba
 
+**Not 2026-11-30**: Sajten har sedan dess mörkt läge som standard för alla besökare. Mörka tokens bor på `:root` och ljusa under `:root[data-theme="light"]`, och `tema.js` i varje sidas `<head>` sätter besökarens val. SVG:n laddas som `<img>` och kan inte läsa `data-theme`, så den behåller sitt eget `@media (prefers-color-scheme: dark)`. I Firefox följer den då sidans läge; andra webbläsare kan följa skärmens inställning i stället. Specen nedan står kvar som den skrevs.
+
 
 ## Emotionellt ankare
 

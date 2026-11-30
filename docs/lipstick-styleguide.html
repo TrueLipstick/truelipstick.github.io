@@ -350,9 +350,9 @@
   <section>
     <p class="section-label">01 · Färg</p>
     <h2>Palett</h2>
-    <p class="muted">Tokenvärden enligt Malcolm-revisionen. Swatcharna nedan är literala hex-värden så att referensen är komplett oavsett ditt aktiva läge — sidans <em>komponenter</em> följer däremot din <code>prefers-color-scheme</code>.</p>
+    <p class="muted">Tokenvärden enligt Malcolm-revisionen. Swatcharna nedan är literala hex-värden, så att referensen är komplett oavsett vilket läge du läser i. Sidans <em>komponenter</em> följer däremot läget: mörkt är standard för alla och bor på <code>:root</code>, ljust är ett val och bor under <code>:root[data-theme="light"]</code>. Valet sköts av <code>tema.js</code>, som laddas i varje sidas <code>&lt;head&gt;</code> och lägger knappen uppe till höger.</p>
 
-    <span class="mode-tag">Ljust läge · :root</span>
+    <span class="mode-tag">Ljust läge · :root[data-theme="light"]</span>
     <div class="palette-grid">
       <div class="swatch"><span class="chip" style="background:#f3ede0"></span><div class="meta"><span class="token">--paper</span><span class="hex">#f3ede0</span><p class="note">Foxat, varmt — åldrad kräm</p></div></div>
       <div class="swatch"><span class="chip" style="background:#ece4cf"></span><div class="meta"><span class="token">--paper-warm</span><span class="hex">#ece4cf</span><p class="note">Djupare kräm, intern kontrast</p></div></div>
@@ -364,7 +364,7 @@
       <div class="swatch"><span class="chip" style="background:#dcd0bc"></span><div class="meta"><span class="token">--hairline</span><span class="hex">#dcd0bc</span><p class="note">Boksida-crease</p></div></div>
     </div>
 
-    <span class="mode-tag">Mörkt läge · prefers-color-scheme: dark</span>
+    <span class="mode-tag">Mörkt läge · :root · standard</span>
     <div class="palette-grid">
       <div class="swatch"><span class="chip" style="background:#160f1c"></span><div class="meta"><span class="token">--paper</span><span class="hex">#160f1c</span><p class="note">Aubergine-mörker</p></div></div>
       <div class="swatch"><span class="chip" style="background:#1c1424"></span><div class="meta"><span class="token">--paper-warm</span><span class="hex">#1c1424</span><p class="note">Djup aubergine</p></div></div>
@@ -450,7 +450,23 @@
 
     <h3>Kodblock</h3>
     <div class="demo">
-<pre><code>:root {
+<pre><code>/* Mörkt läge: standard för alla */
+:root {
+  color-scheme: dark;
+  --paper:      #160f1c;
+  --paper-warm: #1c1424;
+  --surface:    #201829;
+  --ink:        #f0e8f2;
+  --mauve:      #c4a8c0;
+  --rouge:      #e35d76;
+  --rouge-deep: #f2899e;
+  --hairline:   #362440;
+  --aubergine:  #502846;   /* Malcolm-signatur */
+}
+
+/* Ljust läge: besökarens val, satt av tema.js */
+:root[data-theme="light"] {
+  color-scheme: light;
   --paper:      #f3ede0;
   --paper-warm: #ece4cf;
   --surface:    #faf6ed;
@@ -459,21 +475,10 @@
   --rouge:      #a61c3a;
   --rouge-deep: #781328;
   --hairline:   #dcd0bc;
-  --aubergine:  #502846;   /* Malcolm-signatur */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper:      #160f1c;
-    --paper-warm: #1c1424;
-    --surface:    #201829;
-    --ink:        #f0e8f2;
-    --mauve:      #c4a8c0;
-    --rouge:      #e35d76;
-    --rouge-deep: #f2899e;
-    --hairline:   #362440;
-  }
-}</code></pre>
+/* I varje sidas &lt;head&gt;, före stilmallen:
+   &lt;script src="../tema.js"&gt;&lt;/script&gt; */</code></pre>
     </div>
   </section>
 

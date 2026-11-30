@@ -183,6 +183,14 @@
       .prickar.synlig i, .stampel.synlig { animation: none; }
       .js .stampel:not(.synlig) { opacity: 1; }
     }
+
+    /* Stämpeln slås an från 1,7 gånger sin storlek. Under väntan är den
+       osynlig men tar ändå plats, och på smal skärm räckte den ut förbi
+       kanten så att sidan gick att dra i sidled. Under 40rem spänner .wrap
+       hela skärmbredden, så klippet går precis där skärmen ändå slutar. */
+    @media (max-width: 40rem) {
+      .wrap { overflow-x: clip; }
+    }
   </style>
 <script data-goatcounter="https://truelipstick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>

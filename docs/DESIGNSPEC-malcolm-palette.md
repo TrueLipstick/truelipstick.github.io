@@ -6,6 +6,8 @@
 > **Fil att redigera**: `style.css`  
 > **Scope**: CSS-tokens i `:root` och `@media (prefers-color-scheme: dark)`
 
+**Not 2026-11-30**: Mörkt läge är sedan dess standard för alla besökare, oavsett skärmens inställning. De mörka tokenvärdena bor på `:root` och de ljusa under `:root[data-theme="light"]`; `@media (prefers-color-scheme: dark)` används inte längre. `tema.js`, som laddas i varje sidas `<head>`, minns besökarens val och lägger in knappen som byter läge. Specen nedan står kvar som den skrevs.
+
 
 ## Emotionellt ankare
 

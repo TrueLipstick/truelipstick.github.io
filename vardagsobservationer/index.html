@@ -6,6 +6,14 @@
   <script src="../tema.js"></script>
   <title>Vardagsobservationer · 💄 The Lipstick Web</title>
   <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Rubriken är ett enda långt ord och ryms inte i 2.6rem på en smal
+       skärm. Under 32rem krymper den med skärmbredden; bredare skärmar
+       får storleken från style.css oförändrad. */
+    @media (max-width: 32rem) {
+      .site-title { font-size: calc((100vw - 4rem) / 10.7); }
+    }
+  </style>
 <script data-goatcounter="https://truelipstick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>

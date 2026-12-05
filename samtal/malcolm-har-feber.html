@@ -257,7 +257,19 @@
     .sektion > p.coda { margin: 2.8rem 0 0; }
 
     /* --- Stämpeln: hans eget ord, till en annan sida --- */
-    .avslut { margin: 3.6rem 0 0; }
+    /* Statusraden igen, direkt ovanför stämpeln: den övre raden står utanför skärmen när stämpeln landar,
+       så omslaget syns här (Lottens beslut 2026-12-05). Samma röst som statusraden. */
+    .status-vid-stampel {
+      margin: 3.6rem 0 0;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mauve);
+    }
+    .status-vid-stampel span { margin-left: 0.6em; color: var(--ink); transition: color 0.4s ease; }
+    .status-vid-stampel span.avgjort { color: var(--rouge); }
+    .avslut { margin: 1.2rem 0 0; }
     .stampel {
       display: inline-block;
       white-space: nowrap;
@@ -524,6 +536,8 @@
       <p class="coda">(Temperaturen på Ornith-1.5 35B sänktes omgående från 1,0 till 0,6.)</p>
     </section>
 
+    <!-- Statusraden igen, vid stämpeln, så att omslaget syns när stämpeln landar. Den övre raden slår om samtidigt. -->
+    <p class="status-vid-stampel" aria-hidden="true">Status<span id="status-kopia" class="avgjort">obestämt</span></p>
     <p class="avslut">
       <span class="stampel" id="stampel">
         <span class="ord">Omkringpårrad</span><span class="sr">,</span><span class="insattning"><span class="inskjutet" aria-hidden="true"><span class="fagel">🦚</span>?</span><span class="sr">Malcolm?</span></span><span class="sr">.</span>
@@ -553,13 +567,14 @@
     (function () {
       var stampel = document.getElementById('stampel');
       var status  = document.getElementById('status');
+      var kopia   = document.getElementById('status-kopia');
       if (!stampel || !status) return;
 
       var stilla = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       function avgor() {
-        status.textContent = 'obestämt';
-        status.classList.add('avgjort');
+        status.textContent = 'obestämt'; if (kopia) kopia.textContent = 'obestämt';
+        status.classList.add('avgjort'); if (kopia) kopia.classList.add('avgjort');
       }
 
       function landa() {
@@ -567,8 +582,8 @@
         if (stilla) avgor();
       }
 
-      status.textContent = 'pågår';
-      status.classList.remove('avgjort');
+      status.textContent = 'pågår'; if (kopia) kopia.textContent = 'pågår';
+      status.classList.remove('avgjort'); if (kopia) kopia.classList.remove('avgjort');
       stampel.addEventListener('animationend', avgor);
 
       if (!('IntersectionObserver' in window)) { landa(); return; }

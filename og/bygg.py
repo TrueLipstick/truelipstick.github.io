@@ -12,7 +12,7 @@ Vad skriptet gör:
   1. Läser startsidan och de fem kategorisidorna och hittar varje inlägg i deras listor.
   2. Ritar de kort som saknas i og/ (1200 × 630, PNG): og-site.png, og-<kategori>.png och og-<inlägg>.png.
   3. Skriver taggarna mellan markörerna <!-- og --> och <!-- /og --> i varje sida som hör till kedjan.
-     En sida som redan har egna og:image-taggar utan markörer (Båtyxan & Kalotten) lämnas orörd.
+     En sida som redan har egna og:image-taggar utan markörer lämnas orörd.
 
 Kör efter ett nytt inlägg, från repots rot:
   uv run --with playwright==1.65.0 python og/bygg.py           ritar bara kort som saknas
@@ -228,7 +228,7 @@ def dold(s):
 
 
 def egna_taggar(s):
-    """Sidan har handgjorda og-taggar (utan markörer), som Båtyxan & Kalotten. Den får varken kort eller taggar härifrån."""
+    """Sidan har handgjorda og-taggar (utan markörer). Den får varken kort eller taggar härifrån."""
     t = las(ROT / s["fil"])
     return 'property="og:image"' in t and "<!-- og:" not in t
 

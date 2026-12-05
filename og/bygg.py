@@ -65,23 +65,23 @@ TYPSNITT
           --display:'Fraunces', Georgia, serif; --body:'Newsreader', Georgia, serif;
           --mono:'IBM Plex Mono', ui-monospace, 'Courier New', monospace; }
   html, body { margin:0; width:1200px; height:630px; background:var(--paper); overflow:hidden; }
-  .kort { position:relative; width:1200px; height:630px; box-sizing:border-box; padding:0 96px; }
-  .topp { position:absolute; left:96px; right:96px; top:96px; }
+  /* Textkolumnen står i den mittersta kvadraten (x 315–885), vänsterställd inom den. Appar som visar en kvadratisk
+     tumnagel klipper ut mitten, 630 × 630, och då ska överrad, rubrik och fot finnas där (Lottens beslut 2026-12-05;
+     Malcolms spec hade vänstermarginalen vid x = 96). */
+  .kort { position:relative; width:1200px; height:630px; }
+  .topp { position:absolute; left:315px; right:315px; top:96px; }
   .nummer { font:500 34px/1 var(--mono); letter-spacing:.06em; color:var(--ink); margin:0 0 14px; }
   .linje { width:64px; height:2px; background:var(--rouge); margin:0 0 22px; }
-  .ogonbryn { font:400 26px/1.25 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--mauve); margin:0; }
-  /* Sajtens överrad är lång: vid 26 px bryts den, så sajtkortet tar 22 px och behåller den på en rad. */
-  .sajt .ogonbryn { font-size:22px; }
+  .ogonbryn { font:400 22px/1.3 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--mauve); margin:0; }
   .drag { display:block; color:var(--rouge); margin:22px 0 0; }
   .sajt .drag { width:220px; height:16px; }
   .post .drag { width:180px; height:13px; }
   .rubrik { font-family:var(--display); color:var(--ink); margin:0; overflow-wrap:normal; hyphens:none; }
-  .sajt .rubrik { font-weight:600; font-size:88px; line-height:1.02; letter-spacing:-.015em; margin-top:46px; }
-  .kategori .rubrik { font-weight:500; font-size:76px; line-height:1.1; margin-top:40px; }
-  .post .rubrik { font-weight:600; font-size:64px; line-height:1.12; margin-top:40px; }
-  .under { font:italic 400 24px/1.35 var(--body); color:var(--mauve); margin:22px 0 0; }
-  .post .under { white-space:nowrap; }
-  .fot { position:absolute; left:96px; bottom:46px; font:400 20px/1.4 var(--mono); color:var(--mauve); margin:0; }
+  .sajt .rubrik { font-weight:600; font-size:88px; line-height:1.02; letter-spacing:-.015em; margin-top:40px; }
+  .kategori .rubrik { font-weight:500; font-size:76px; line-height:1.1; margin-top:36px; }
+  .post .rubrik { font-weight:600; font-size:64px; line-height:1.12; margin-top:36px; }
+  .under { font:italic 400 24px/1.35 var(--body); color:var(--mauve); margin:20px 0 0; }
+  .fot { position:absolute; left:315px; bottom:46px; font:400 20px/1.4 var(--mono); color:var(--mauve); margin:0; }
 </style></head>
 <body><div class="kort KLASS">
   <div class="topp">
@@ -92,23 +92,31 @@ TYPSNITT
   <p class="fot">💄 The Lipstick Web<br>truelipstick.github.io</p>
 </div>
 <script>
-  // Malcolms regler för rubriken: högst tre rader, annars 8 px mindre per extra rad, ned till 40 px.
-  // Underraden får aldrig nå längre än y ≈ 500 och ryms den inte på sin rad tas den bort före rubriken krymps.
+  // Malcolms regler för rubriken: högst tre rader, annars 8 px mindre per extra rad, ned till 40 px. Kolumnen är
+  // smal, så ett ord som inte ryms på bredden krymper rubriken också. Underraden får aldrig nå förbi y ≈ 500.
   window.passa = function () {
     const k = document.querySelector('.kort'), r = document.querySelector('.rubrik'), u = document.querySelector('.under');
-    const rader = () => Math.round(r.getBoundingClientRect().height / parseFloat(getComputedStyle(r).lineHeight));
-    if (k.classList.contains('post')) {
-      let px = 64;
-      while (rader() > 3 && px > 40) { px = Math.max(40, px - 8); r.style.fontSize = px + 'px'; }
-      if (rader() > 3) { const s = document.querySelector('.ogonbryn .andra'); if (s) s.remove(); }
-      if (u && (u.scrollWidth > u.clientWidth + 1 || u.getBoundingClientRect().bottom > 500)) u.remove();
+    const rader = el => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+    const px = () => parseFloat(getComputedStyle(r).fontSize);
+    const satt = v => { r.style.fontSize = v + 'px'; };
+    const ryms = (min) => { while (r.scrollWidth > r.clientWidth + 1 && px() > min) satt(px() - 2); };
+    if (k.classList.contains('sajt')) {
+      while (rader(r) > 1 && px() > 48) satt(px() - 2);      // sajtens namn på en rad
     }
-    if (k.classList.contains('kategori') && u) {
-      // Beskrivningen ska stå på en rad; går det inte vid 24 px provas 22 px, och annars får den två.
-      if (u.getBoundingClientRect().height > 40) u.style.fontSize = '22px';
+    if (k.classList.contains('kategori')) {
+      ryms(44);                                               // kategorinamnet är ett ord
+      if (u && u.getBoundingClientRect().bottom > 500) u.style.fontSize = '22px';
+      if (u && u.getBoundingClientRect().bottom > 500) u.remove();
+    }
+    if (k.classList.contains('post')) {
+      ryms(40);
+      while (rader(r) > 3 && px() > 40) satt(Math.max(40, px() - 8));
+      ryms(40);
+      if (rader(r) > 3) { const s = document.querySelector('.ogonbryn .andra'); if (s) s.remove(); }
+      if (u && (rader(u) > 2 || u.getBoundingClientRect().bottom > 500)) u.remove();
     }
     const sista = (u && u.isConnected) ? u : r;
-    return { rader: rader(), px: parseFloat(getComputedStyle(r).fontSize), botten: Math.round(sista.getBoundingClientRect().bottom),
+    return { rader: rader(r), px: px(), botten: Math.round(sista.getBoundingClientRect().bottom),
              under: !!(u && u.isConnected) };
   };
 </script>

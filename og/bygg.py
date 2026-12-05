@@ -19,14 +19,22 @@ Kör efter ett nytt inlägg, från repots rot:
   uv run --with playwright==1.65.0 python og/bygg.py --alla    ritar om alla kort (efter en ändrad rubrik)
   uv run --with playwright==1.65.0 python og/bygg.py --torrt   visar vad som skulle hända, skriver inget
 
-Ritningen sker i Firefox (Playwright 1.65 använder Firefox-bygget 1572 i ~/.cache/ms-playwright). Typsnitten hämtas
-från Google Fonts som på sajten, och skriptet väntar tills de har laddats. Ctrl+C avbryter rent: varje fil skrivs
-först till en tillfällig fil och byts in först när den är hel.
+Ritningen sker i Firefox (Playwright 1.65 använder Firefox-bygget 1572 i ~/.cache/ms-playwright). Typsnitten tas från
+datorn om Fraunces, Newsreader och IBM Plex Mono är installerade (på Nouvelle Musidora sedan 2026-12-05, i
+~/.local/share/fonts/google-fonts/), annars från Google Fonts som på sajten. Skriptet ritar inget kort om Fraunces
+inte är den som faktiskt används. Ctrl+C avbryter rent: varje fil skrivs först till en tillfällig fil och byts in
+först när den är hel.
+
+Datum: ett inlägg tar sitt datum ur listans <span class="date">. En svit i Apokryfer har ingen synlig datumrad, så
+där står det i attributet data-datum på <li class="strand">.
 """
 import argparse
+import base64
 import html
 import os
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -51,7 +59,7 @@ DRAG = ('<svg class="drag" viewBox="0 0 300 22" fill="currentColor" aria-hidden=
 # Kortet. En bild har ingen stilmall, så sajtens mörka tokens står här som värden (Malcolms § The Palette).
 KORT = """<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Newsreader:ital,opsz,wght@1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=block">
+TYPSNITT
 <style>
   :root { --paper:#160f1c; --ink:#f0e8f2; --mauve:#c4a8c0; --rouge:#e35d76;
           --display:'Fraunces', Georgia, serif; --body:'Newsreader', Georgia, serif;
@@ -143,13 +151,14 @@ def hitta_sidor():
         sidor.append(dict(fil=f"{mapp}/index.html", url=f"{BAS}{mapp}/", typ="website", kort=mapp, kat=(mapp, nr, namn),
                           rubrik=namn, ogonbryn=f"Kategori {nr} · {ogonbryn.split('·')[0].strip()}", beskrivning=beskr[mapp]))
         lista = las(ROT / mapp / "index.html")
-        poster = re.findall(r'<li class="(?:entry|strand)">(.*?)</li>', lista, re.S)
-        for p in poster:
+        poster = re.findall(r'<li class="(?:entry|strand)"([^>]*)>(.*?)</li>', lista, re.S)
+        for attr, p in poster:
             a = re.search(r'<a href="([^"]+)">', p)
             href = a.group(1)
             fil = f"{mapp}/{href}" + ("index.html" if href.endswith("/") else "")
             rub = re.search(r'<h[23]>(?:<a [^>]*>)?(.*?)(?:</a>)?</h[23]>', p, re.S)
-            dat = re.search(r'class="date">\s*(\d{4}-\d{2}-\d{2})', p)
+            dat = (re.search(r'class="date">\s*(\d{4}-\d{2}-\d{2})', p)
+                   or re.search(r'data-datum="(\d{4}-\d{2}-\d{2})"', attr))
             blurb = re.search(r"<p>(.*?)</p>", p, re.S)
             stam = Path(href.rstrip("/")).stem
             sidor.append(dict(fil=fil, url=BAS + fil.removesuffix("index.html"), typ="article", kort=stam, kat=(mapp, nr, namn),
@@ -176,8 +185,41 @@ def kort_html(s):
         bryn = e(s["kat"][2]) + (f'<span class="andra"> · {s["datum"]}</span>' if s.get("datum") else "")
         topp = f'<p class="ogonbryn">{bryn}</p>{DRAG}'
         under = f'<p class="under">{e(s["beskrivning"])}</p>' if s.get("beskrivning") else ""
-    return (KORT.replace("KLASS", klass).replace("TOPP", topp)
+    return (KORT.replace("TYPSNITT", typsnitt_css()).replace("KLASS", klass).replace("TOPP", topp)
             .replace("RUBRIK", f'<h1 class="rubrik">{e(s["rubrik"])}</h1>').replace("UNDER", under))
+
+
+GOOGLE = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600'
+          '&family=Newsreader:ital,opsz,wght@1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=block">')
+_css = None
+
+
+def typsnittsfil(monster, namn):
+    """Filen fontconfig väljer för mönstret, men bara om det verkligen är det typsnittet och inte en ersättare."""
+    if not shutil.which("fc-match"):
+        return None
+    f = subprocess.run(["fc-match", "-f", "%{file}", monster], capture_output=True, text=True).stdout.strip()
+    return Path(f) if f and namn in Path(f).name and Path(f).is_file() else None
+
+
+def typsnitt_css():
+    """Typsnitten för kortet. Är Fraunces och Newsreader installerade bäddas filerna in med @font-face, så att
+    Firefox använder dem som variabla webbtypsnitt med vikt- och storleksaxlar (ett installerat variabelt typsnitt
+    ritas annars bara i sin grundvikt). Annars hämtas de från Google Fonts. IBM Plex Mono tas från datorn om det finns."""
+    global _css
+    if _css is None:
+        fr = typsnittsfil("Fraunces:style=Regular", "Fraunces")
+        ni = typsnittsfil("Newsreader:style=Italic", "Newsreader-Italic")
+        mono = typsnittsfil("IBM Plex Mono", "IBMPlexMono") or typsnittsfil("IBM Plex Mono", "Plex")
+        if fr and ni and mono:
+            def ff(familj, fil, stil, vikt):
+                data = base64.b64encode(fil.read_bytes()).decode("ascii")
+                return (f"@font-face{{font-family:'{familj}';src:url(data:font/ttf;base64,{data}) format('truetype');"
+                        f"font-style:{stil};font-weight:{vikt};}}")
+            _css = "<style>" + ff("Fraunces", fr, "normal", "100 900") + ff("Newsreader", ni, "italic", "200 800") + "</style>"
+        else:
+            _css = GOOGLE
+    return _css
 
 
 def dold(s):
@@ -209,8 +251,13 @@ def rita(sidor, alla, torrt):
             for s in att_rita:
                 sida.set_content(kort_html(s), wait_until="networkidle")
                 sida.evaluate("document.fonts.ready")
-                if not sida.evaluate("document.fonts.check('600 40px Fraunces')"):
-                    sys.exit("Fraunces laddades inte. Utan den saknar kortet sitt ansikte (Malcolms § Verification).")
+                # Används Fraunces verkligen? Samma text mäts med Fraunces och med reservtypsnittet; är bredden
+                # densamma föll rubriken tillbaka. (document.fonts.check svarar ja för saknade systemtypsnitt.)
+                ar_fraunces = sida.evaluate("""() => { const c = document.createElement('canvas').getContext('2d');
+                    const w = f => { c.font = f; return c.measureText('The Lipstick Web Händelser').width; };
+                    return Math.abs(w("600 40px 'Fraunces', monospace") - w('600 40px monospace')) > 1; }""")
+                if not ar_fraunces:
+                    sys.exit("Fraunces användes inte. Utan den saknar kortet sitt ansikte (Malcolms § Verification).")
                 matt = sida.evaluate("passa()")
                 png = sida.screenshot(type="png", clip={"x": 0, "y": 0, "width": 1200, "height": 630})
                 skriv_hel(OG / f"og-{s['kort']}.png", png)

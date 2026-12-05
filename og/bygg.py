@@ -65,23 +65,23 @@ TYPSNITT
           --display:'Fraunces', Georgia, serif; --body:'Newsreader', Georgia, serif;
           --mono:'IBM Plex Mono', ui-monospace, 'Courier New', monospace; }
   html, body { margin:0; width:1200px; height:630px; background:var(--paper); overflow:hidden; }
-  /* Textkolumnen står i den mittersta kvadraten (x 315–885), vänsterställd inom den. Appar som visar en kvadratisk
+  /* Textkolumnen står i den mittersta kvadraten (x 300–900), vänsterställd inom den och centrerad i höjdled. Appar som visar en kvadratisk
      tumnagel klipper ut mitten, 630 × 630, och då ska överrad, rubrik och fot finnas där (Lottens beslut 2026-12-05;
      Malcolms spec hade vänstermarginalen vid x = 96). */
-  .kort { position:relative; width:1200px; height:630px; }
-  .topp { position:absolute; left:315px; right:315px; top:96px; }
-  .nummer { font:500 34px/1 var(--mono); letter-spacing:.06em; color:var(--ink); margin:0 0 14px; }
-  .linje { width:64px; height:2px; background:var(--rouge); margin:0 0 22px; }
-  .ogonbryn { font:400 22px/1.3 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--mauve); margin:0; }
-  .drag { display:block; color:var(--rouge); margin:22px 0 0; }
-  .sajt .drag { width:220px; height:16px; }
-  .post .drag { width:180px; height:13px; }
+  .kort { width:1200px; height:630px; box-sizing:border-box; padding:40px 300px; display:flex; flex-direction:column; justify-content:center; }
+  .topp { }
+  .nummer { font:500 38px/1 var(--mono); letter-spacing:.06em; color:var(--ink); margin:0 0 12px; }
+  .linje { width:72px; height:3px; background:var(--rouge); margin:0 0 18px; }
+  .ogonbryn { font:400 25px/1.3 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--mauve); margin:0; }
+  .drag { display:block; color:var(--rouge); margin:16px 0 0; }
+  .sajt .drag { width:260px; height:19px; }
+  .post .drag { width:220px; height:16px; }
   .rubrik { font-family:var(--display); color:var(--ink); margin:0; overflow-wrap:normal; hyphens:none; }
-  .sajt .rubrik { font-weight:600; font-size:88px; line-height:1.02; letter-spacing:-.015em; margin-top:40px; }
-  .kategori .rubrik { font-weight:500; font-size:76px; line-height:1.1; margin-top:36px; }
-  .post .rubrik { font-weight:600; font-size:64px; line-height:1.12; margin-top:36px; }
-  .under { font:italic 400 24px/1.35 var(--body); color:var(--mauve); margin:20px 0 0; }
-  .fot { position:absolute; left:315px; bottom:46px; font:400 20px/1.4 var(--mono); color:var(--mauve); margin:0; }
+  .sajt .rubrik { font-weight:600; font-size:112px; line-height:1.0; letter-spacing:-.015em; margin-top:26px; }
+  .kategori .rubrik { font-weight:500; font-size:100px; line-height:1.05; margin-top:22px; }
+  .post .rubrik { font-weight:600; font-size:80px; line-height:1.06; margin-top:26px; }
+  .under { font:italic 400 30px/1.25 var(--body); color:var(--mauve); margin:18px 0 0; }
+  .fot { font:400 22px/1.35 var(--mono); color:var(--mauve); margin:40px 0 0; }
 </style></head>
 <body><div class="kort KLASS">
   <div class="topp">
@@ -96,24 +96,28 @@ TYPSNITT
   // smal, så ett ord som inte ryms på bredden krymper rubriken också. Underraden får aldrig nå förbi y ≈ 500.
   window.passa = function () {
     const k = document.querySelector('.kort'), r = document.querySelector('.rubrik'), u = document.querySelector('.under');
+    // Blocket (överrad, rubrik, underrad och fot) står centrerat i höjdled och får vara högst 550 px högt.
+    const forStort = () => document.querySelector('.topp').getBoundingClientRect().height + 40
+                           + document.querySelector('.fot').getBoundingClientRect().height > 550;
     const rader = el => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
     const px = () => parseFloat(getComputedStyle(r).fontSize);
     const satt = v => { r.style.fontSize = v + 'px'; };
     const ryms = (min) => { while (r.scrollWidth > r.clientWidth + 1 && px() > min) satt(px() - 2); };
     if (k.classList.contains('sajt')) {
-      while (rader(r) > 1 && px() > 48) satt(px() - 2);      // sajtens namn på en rad
+      ryms(64);                                               // sajtens namn på två rader, se kort_html
     }
     if (k.classList.contains('kategori')) {
-      ryms(44);                                               // kategorinamnet är ett ord
-      if (u && u.getBoundingClientRect().bottom > 500) u.style.fontSize = '22px';
-      if (u && u.getBoundingClientRect().bottom > 500) u.remove();
+      ryms(52);                                               // kategorinamnet är ett ord
+      if (u && forStort()) u.style.fontSize = '26px';
+      if (u && forStort()) u.remove();
     }
     if (k.classList.contains('post')) {
-      ryms(40);
-      while (rader(r) > 3 && px() > 40) satt(Math.max(40, px() - 8));
-      ryms(40);
+      ryms(48);
+      while (rader(r) > 3 && px() > 48) satt(Math.max(48, px() - 8));
+      ryms(48);
       if (rader(r) > 3) { const s = document.querySelector('.ogonbryn .andra'); if (s) s.remove(); }
-      if (u && (rader(u) > 2 || u.getBoundingClientRect().bottom > 500)) u.remove();
+      if (u && (rader(u) > 2 || forStort())) u.remove();
+      while (forStort() && px() > 48) satt(px() - 4);
     }
     const sista = (u && u.isConnected) ? u : r;
     return { rader: rader(r), px: px(), botten: Math.round(sista.getBoundingClientRect().bottom),
@@ -179,6 +183,13 @@ def hitta_sidor():
     return sidor
 
 
+def rubrik_html(s):
+    """Sajtens namn bryts efter "The", så att "Lipstick Web" får hela bredden i den smala kolumnen."""
+    if s["kort"] == "site":
+        return "💄 The<br>Lipstick&nbsp;Web"
+    return e(s["rubrik"])
+
+
 def kort_html(s):
     if s["kort"] == "site":
         klass = "sajt"
@@ -194,7 +205,7 @@ def kort_html(s):
         topp = f'<p class="ogonbryn">{bryn}</p>{DRAG}'
         under = f'<p class="under">{e(s["beskrivning"])}</p>' if s.get("beskrivning") else ""
     return (KORT.replace("TYPSNITT", typsnitt_css()).replace("KLASS", klass).replace("TOPP", topp)
-            .replace("RUBRIK", f'<h1 class="rubrik">{e(s["rubrik"])}</h1>').replace("UNDER", under))
+            .replace("RUBRIK", f'<h1 class="rubrik">{rubrik_html(s)}</h1>').replace("UNDER", under))
 
 
 GOOGLE = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600'

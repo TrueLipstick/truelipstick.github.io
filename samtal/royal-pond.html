@@ -30,6 +30,18 @@
       margin: 0 0 2.5rem;
     }
 
+    /* --- Namn: emoji direkt framför, större font än brödtext --- */
+    .replik .vem {
+      font-family: var(--body);
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      letter-spacing: 0;
+      text-transform: none;
+      font-weight: 500;
+      margin: 0 0 0.3rem;
+    }
+    .replik .vem .sr { display: none; }
+    .replik .lipstick .vem { color: var(--rouge); }
+
     /* --- Mänsklig inmatning: ren text, max 65 tecken per rad --- */
     .replik.lipstick .yttrande {
       max-width: 65ch;
@@ -140,13 +152,13 @@
 
     <p class="samtal-title">Tell me, what separates philosophy born by a royal pond from…</p>
 
-    <ol class="samtal">
+    <ul class="samtal">
 
       <!-- 1. Lottens fråga -->
       <li class="replik lipstick">
         <span class="ikon" aria-hidden="true">💄</span>
         <div>
-          <p class="vem">Lipstick</p>
+          <p class="vem">💄Lipstick</p>
           <p class="yttrande" lang="en">Tell me, what separates philosophy born by a royal pond from philosophy born in royal quarters?</p>
         </div>
       </li>
@@ -155,7 +167,7 @@
       <li class="replik">
         <span class="ikon" aria-hidden="true">🎓</span>
         <div>
-          <p class="vem">Logion<span class="sr"> (qwen4)</span></p>
+          <p class="vem">🎓Logion, Ph. D.</p>
 
           <details class="thoughts">
             <summary>Tankar · 3&nbsp;667 token</summary>
@@ -203,7 +215,7 @@
       <li class="replik lipstick">
         <span class="ikon" aria-hidden="true">💄</span>
         <div>
-          <p class="vem">Lipstick</p>
+          <p class="vem">💄Lipstick</p>
           <p class="yttrande" lang="en">Well done... I asked you something nonsensical to test if your intellectual honesty was intact using Qwen4 as a model. I am very impressed, and I almost feel ashamed that you so easily pointed out that many flaws in just one silly question.</p>
           <p class="yttrande" lang="en">Please explain the meaning of these words/names you mentioned, so that I at least can learn something new:<br>
           — the Lyceum's walk<br>
@@ -220,7 +232,7 @@
       <li class="replik">
         <span class="ikon" aria-hidden="true">🎓</span>
         <div>
-          <p class="vem">Logion<span class="sr"> (qwen4)</span></p>
+          <p class="vem">🎓Logion, Ph. D.</p>
 
           <details class="thoughts">
             <summary>Tankar · 12&nbsp;628 token</summary>

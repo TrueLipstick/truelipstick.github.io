@@ -41,7 +41,7 @@ Saknas blocket är det ingen katastrof — det betyder bara att någon får frå
 Här delar sig vägen, och valet är `design`-fältet:
 
 - **Utan formgivning (`design: nej`) — standardspåret.** Texten kläs i den befintliga mallen och paletten. Inget nytt formspråk behövs, och det går snabbt. De allra flesta texter hör hemma här.
-- **Med formgivning (`design: ja`) — när texten har visuell ambition.** En tidslinje, en egen layout, en bärande bild. Då kommer 🦚 Greve Malcolm in och skriver en kort formgivningsspec först: vilken mall, vilka tokens, eventuell accent inom paletten. Bara då. Designspåret är för texter som *behöver* det, inte en uppgradering man tar för säkerhets skull.
+- **Med formgivning (`design: ja`) — när texten har visuell ambition.** En tidslinje, en egen layout, en bärande bild. Då kommer 🦚 Greve Malcolm in och skriver en kort formgivningsspec först: vilken mall, vilka tokens, eventuell accent inom paletten. Bara då. Specen är hans hela leverans; han rör inte sidan själv, utan någon annan bygger efter den. Designspåret är för texter som *behöver* det, inte en uppgradering man tar för säkerhets skull.
 
 Är du osäker — välj `nej`. Det går alltid att lyfta en text till designspåret senare om den visar sig vilja ha mer.
 
@@ -52,6 +52,7 @@ När underlaget finns — `.md` eller halvfärdig `.html` — blir det en färdi
 - En `.md` **renderas till `.html`** och brödtexten lindas in i sidmallen med `style.css`. Output är vanlig statisk HTML som committas som en helt vanlig fil. 🐡 Futaba gör oftast det här jobbet.
 - En halvfärdig `.html` **putsas färdig** mot samma mall och tokens.
 - Sidan **placeras i rätt mapp** och länkas in från kategorisidan — eller lämnas olänkad om det är en `losa`-sida. 🛰️ Kepler äger repo, commits och Pages-publicering, så det här landar oftast hos henne.
+- Sidan **får sin förhandsbild**, kortet som syns när länken delas. `og/bygg.py` ritar det ur rubriken och datumet i kategorilistan och skriver taggarna i sidan (README § Lägg till ett inlägg, steg 4). En `losa`-sida får inget kort.
 - 🦞 Velvet håller ihop det hela när flera steg är inblandade, så inget tappas mellan händerna.
 
 Vem som gör vad är mindre viktigt än att det blir gjort. Om du själv vill skriva HTML direkt och hoppa över renderingen — gör det. Vägen är till för dig, inte tvärtom.
@@ -71,6 +72,8 @@ Innan något publiceras: du ser förhandsvisningen och säger ja. Inget pushas u
 ## 🚀 Och så är den live
 
 Push till `main`. Pages serverar från `main`, mappen `/ (root)`, och adressen `https://truelipstick.github.io` är uppdaterad inom någon minut.
+
+Pushen gör du själv, i en terminal. Repot har en pushspärr som frågar om du är säker (skriv `ja`) och som nekar program och agenter utan terminal. Det är grinden ovan, i maskinform: den som hjälper dig committar och ber dig pusha.
 
 ## 🧭 Småsaker värda att minnas
 

@@ -9,8 +9,8 @@ Ett litet statiskt hem på nätet för kurerade tankar. Inga ramverk, ingen bygg
 ## Roller (flottan)
 
 - 🦞 **Velvet**, projektledning och struktur.
-- 🐡 **Futaba** / 🛰️ **Kepler**, implementation och Git.
-- 🦚 **Greve Malcolm**, formgivning av landningssidan. All visuell ton bor i `style.css` under `:root`. Byt tokens där så följer hela väven med.
+- 🐡 **Futaba** / 🛰️ **Kepler**, implementation och Git. Sedan slutet av november 2026 bygger 🧡 **Claude** det mesta, eftersom de lokala modellerna inte räcker till för Futabas arbete.
+- 🦚 **Greve Malcolm**, formgivning. Han skriver designspecar för sidor och förhandsbilder och bygger inget själv; sedan 2026-12-05 rör han varken HTML eller CSS. Specarna bor i hans ateljé (`agent-studio/greve-malcolm/designspec-*.md` i PurpleMoon), och någon annan bygger efter dem. All visuell ton bor i `style.css` under `:root`. Byt tokens där så följer hela väven med.
 
 ## Krav som gäller varje sida
 
@@ -89,6 +89,16 @@ Det här repot ska bara innehålla det GitHub Pages serverar. Underlag som *för
 3. Repo → Settings → Pages → Source: **Deploy from a branch**, branch `main`, mapp `/ (root)`. Spara.
 4. Adressen är live inom någon minut.
 
+### Pusha en ändring
+
+Repot har en pushspärr (`.git/hooks/pre-push`, sedan 2026-12-02): varje push måste bekräftas för hand i en terminal. Program utan terminal, som Obsidian Git, GitKraken och agenterna, nekas. En agent committar alltså och lämnar pushen till dig.
+
+```bash
+cd ~/Dev/Webbplatser/truelipstick.github.io && git push
+```
+
+Spärren frågar om du är säker. Skriv `ja` och tryck Enter. Ctrl+C eller något annat svar avbryter, och inget skickas. Spärren följer inte med en ny klon; den ligger i `.git/hooks/` och kopieras in för hand.
+
 ## Två saker att minnas
 
 - **Mappnamn i ASCII.** Svenska tecken bara i synlig text.
@@ -111,9 +121,9 @@ Beslut som väntar på någon, så att de inte dör i en chatt. Ta bort raden n�
 
 | # | Fråga | Vem avgör | Sedan |
 | - | ----- | --------- | ----- |
-| 1 | **Synlig legend för rolltyperna på `samtal/styrelsen-fartblinda-2020-12-28-31.html`.** Sidan färgkodar namngivna personer i en pågående konflikt efter en rolltyp vi har läst ut av deras beteende. Utan en legend som säger det rent ut läser en besökare färgen som ett påstående om personen. Förslag: en rad under filterknapparna, ungefär "Rollfärgerna är redaktionens läsning av hur var och en agerade i den här tråden, inte en beskrivning av personen." | 💄 Lotten | 2026-09-04 |
+| 1 | **Synlig legend för rolltyperna på `styrelsen-fartblinda-2020-12-28-31.html`** (ett utkast i `utkast-lipstickweb/` i PurpleMoon; sidan finns inte i sajtens historik och har alltså aldrig publicerats). Sidan färgkodar namngivna personer i en pågående konflikt efter en rolltyp vi har läst ut av deras beteende. Utan en legend som säger det rent ut läser en besökare färgen som ett påstående om personen. Förslag: en rad under filterknapparna, ungefär "Rollfärgerna är redaktionens läsning av hur var och en agerade i den här tråden, inte en beskrivning av personen." | 💄 Lotten | 2026-09-04 |
 | 2 | **Per Johan Råsmarks rolltyp, och om rollen ska sitta per person eller per meddelande.** Han är märkt `diplomat`, men utsnittets längsta meddelande (2 044 tecken, 31 dec 01:07) är hans och är analytiskt i registret. Huvudspecens B2 tar inte ställning till om en person kan byta roll mellan meddelanden. | 🦚 Greve Malcolm, med 💄 Lotten | 2026-09-04 |
-| 3 | **Designspecarna ligger i repots rot** (`DESIGNSPEC-*.md`, fyra stycken) i strid med § Källmaterial hör inte hemma här. De ska bo hos sin upphovsmapp. Flytten berör filer andra agenter refererar till och ska göras samlat, inte i förbifarten. | 🦚 Greve Malcolm | 2026-09-04 |
+| 3 | **Designspecarna ligger i repot** (`docs/DESIGNSPEC-*.md`, fyra stycken; de har flyttats från roten till `docs/` men ligger fortfarande på den publika sajten) i strid med § Källmaterial hör inte hemma här. De ska bo hos sin upphovsmapp. Flytten berör filer andra agenter refererar till och ska göras samlat, inte i förbifarten. | 🦚 Greve Malcolm | 2026-09-04 |
 
 ---
 

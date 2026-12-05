@@ -1,10 +1,10 @@
 # 📋 Projektplan — 💄 The Lipstick Web
 
 > **Projekt**: The Lipstick Web — statiskt GitHub Pages-bygge för kurerade tankar
-> **Plats**: `TheLipstickWeb/` i HackerLipstick-workspace
+> **Plats**: `~/Dev/Webbplatser/truelipstick.github.io/` på Nouvelle Musidora (byggdes som `TheLipstickWeb/` i HackerLipstick-workspace)
 > **Skapad**: 2026-06-14
 > **Författare**: 🦞 Velvet, Holding the Line
-> **Status**: 🟢 Live — Fas 3 klar, sajten publik och formgiven på `https://truelipstick.github.io`. Nästa: Fas 4 (första riktiga innehåll + losa/-test)
+> **Status**: 🟢 Live — Fas 3 klar, sajten publik och formgiven på `https://truelipstick.github.io`. Inlägg finns i alla fem kategorier. Fas 5 (förhandsbilder) klar 2026-12-05. Kvar i Fas 4: losa/-testet
 
 ---
 
@@ -21,7 +21,8 @@ Ett litet statiskt hem på nätet för kurerade tankar. Inga ramverk, ingen bygg
 | 🦞 Velvet | Projektledning, struktur, samordning |
 | 🛰️ Kepler | Repo, commits, Pages-publicering (implementatör) |
 | 🐡 Futaba | Implementation, kod, global config (`kilo.jsonc`) |
-| 🦚 Greve Malcolm | Formgivning av landningssidan (tokens i `style.css`) |
+| 🦚 Greve Malcolm | Formgivning: designspecar för sidor och förhandsbilder, tokens i `style.css`. Bygger inget själv sedan 2026-12-05 |
+| 🧡 Claude | Bygger efter specarna sedan slutet av november 2026, då de lokala modellerna inte räckte till för Futabas arbete |
 | 📐 Frances Lloyd Wright | Arkitektur — *vilande, startas vid första riktiga arkitekturbeslut* |
 
 ---
@@ -66,7 +67,14 @@ Ett litet statiskt hem på nätet för kurerade tankar. Inga ramverk, ingen bygg
 - [ ] Lottens exempel-lösa sida förs in som första `losa/`-post
 - [ ] Slumpslug genereras (`python3 -c "import secrets; print(secrets.token_hex(8))"`)
 - [ ] Skarp test av noindex-flödet
-- [ ] Första riktiga inlägg i en kategori
+- [x] Första riktiga inlägg i en kategori (i dag finns inlägg i alla fem)
+
+### Fas 5 — Förhandsbilder ✅ KLAR (2026-12-05)
+
+- [x] Malcolm: `designspec-og-cards.md`, ett kort för sajten, ett per kategori och en mall för inlägg, en familj
+- [x] Claude: `og/bygg.py` ritar korten i Firefox och skriver Open Graph-taggarna, med kedjan inlägg → kategori → sajt
+- [x] Kort för alla inlägg, Båtyxan & Kalotten inräknad; `noindex`-sidor utan kort
+- [x] README § Krav och § Lägg till ett inlägg (steg 4) uppdaterade
 
 ---
 

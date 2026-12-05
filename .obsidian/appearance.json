@@ -4,5 +4,6 @@
   "interfaceFontFamily": "Hiragino Sans",
   "textFontFamily": "Hiragino Mincho ProN",
   "monospaceFontFamily": "Courier",
-  "baseFontSize": 18
+  "baseFontSize": 18,
+  "showRibbon": true
 }

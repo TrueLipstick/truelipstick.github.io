@@ -14,6 +14,11 @@
        Allt formspråk ärvs ur ../style.css; blocket nedan lägger bara till
        zoner för tankar, korrigeringar och signatur. Hårdkodar ingen färg. -->
   <style>
+    /* --- Överskriv husets .samtal-tråd och .ikon — inga pilar, inga ikoner --- */
+    .samtal::before { display: none; }
+    .samtal .replik { display: block; grid-template-columns: unset; gap: unset; }
+    .samtal .ikon { display: none; }
+
     /* --- Sidhuvud: inget masthead, sidan är bara samtalet --- */
     .samtal-page > .wrap {
       padding-top: 2.8rem;
@@ -156,7 +161,6 @@
 
       <!-- 1. Lottens fråga -->
       <li class="replik lipstick">
-        <span class="ikon" aria-hidden="true">💄</span>
         <div>
           <p class="vem">💄Lipstick</p>
           <p class="yttrande" lang="en">Tell me, what separates philosophy born by a royal pond from philosophy born in royal quarters?</p>
@@ -165,7 +169,6 @@
 
       <!-- 2. Logions första svar -->
       <li class="replik">
-        <span class="ikon" aria-hidden="true">🎓</span>
         <div>
           <p class="vem">🎓Logion, Ph. D.</p>
 
@@ -213,7 +216,6 @@
 
       <!-- 3. Lottens uppföljning -->
       <li class="replik lipstick">
-        <span class="ikon" aria-hidden="true">💄</span>
         <div>
           <p class="vem">💄Lipstick</p>
           <p class="yttrande" lang="en">Well done... I asked you something nonsensical to test if your intellectual honesty was intact using Qwen4 as a model. I am very impressed, and I almost feel ashamed that you so easily pointed out that many flaws in just one silly question.</p>
@@ -230,7 +232,6 @@
 
       <!-- 4. Logions andra svar -->
       <li class="replik">
-        <span class="ikon" aria-hidden="true">🎓</span>
         <div>
           <p class="vem">🎓Logion, Ph. D.</p>
 

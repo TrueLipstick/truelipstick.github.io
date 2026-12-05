@@ -337,7 +337,7 @@
       <p class="lede">💄&nbsp;Lipstick ställde en fråga utan mening, för att se om 🎓&nbsp;Logion, Ph.&nbsp;D. skulle bygga en analys på den. Det gjorde han inte. Han höll en föreläsning i stället.</p>
     </header>
 
-    <!-- Statusraden. Utan JavaScript står ärendet redan som oklart. Med JavaScript pågår det tills stämpeln landar. -->
+    <!-- Statusraden. Utan JavaScript står ärendet redan som oklart. Med JavaScript står det som öppet tills stämpeln landar (Malcolms spec). -->
     <dl class="arende">
       <div><dt>Parter</dt><dd>💄 ⇄ 🎓</dd></div>
       <div><dt>Ärende</dt><dd>en falsk filosofisk premiss</dd></div>
@@ -556,7 +556,7 @@
       var stilla = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function avgor() { status.textContent = 'oklart'; status.classList.add('avgjort'); }
       function landa() { stampel.classList.add('synlig'); if (stilla) avgor(); }
-      status.textContent = 'pågår';
+      status.textContent = 'öppet';
       status.classList.remove('avgjort');
       stampel.addEventListener('animationend', avgor);
       if (!('IntersectionObserver' in window)) { landa(); return; }

@@ -19,6 +19,7 @@ Detta är inte förhandlingsbart, det ska sitta från start på allt som läggs 
 - **Mörkt läge som standard, ljust som val.** Varje sida ska vara läsbar i båda. Hela väven är mörk för alla besökare, oavsett skärmens inställning, och en knapp uppe till höger byter till ljust. Valet sparas hos besökaren och gäller på alla sidor. Båda paletterna bor som tokens i `style.css`: mörkt på `:root`, ljust under `:root[data-theme="light"]`. En sidas egna färgregler följer samma mönster, med de mörka värdena som bas och de ljusa under `:root[data-theme="light"] …`. Hårdkoda aldrig en färg i en sida, använd alltid en token, annars går den sönder i ett av lägena.
 - **Varje sida laddar `tema.js`.** En rad i `<head>`, direkt efter `viewport`-raden och före stilmallarna, med rätt relativ sökväg: `<script src="../tema.js"></script>` i en kategorimapp, `../../tema.js` en nivå längre ned. Skriptet sätter rätt läge innan sidan ritas, så att den inte blinkar, och lägger in knappen. En artefakt i en iframe laddar också `tema.js`; den följer valet men får ingen egen knapp. Mallarna har raden redan.
 - **Oberoende mobil- och datorvy.** Allt ska fungera lika väl på telefon som på skärm. Layouten är flytande (`clamp()`, `max-width`, `viewport`-meta), ingen fast pixelbredd. Inbäddade artefakter ska också tåla en smal vy; sätt en rimlig `height` på iframen och låt bredden vara 100 %.
+- **Förhandsbild när länken delas.** Varje inlägg har ett eget kort (1200 × 630) i `og/`, och Open Graph-taggarna står mellan `<!-- og -->` och `<!-- /og -->` i sidans `<head>`. Saknar ett inlägg kort visar det kategorins, och saknar kategorin kort visar det sajtens. Både korten och taggarna görs av `og/bygg.py`, så de skrivs aldrig för hand. Formgivningen är 🦚 Greve Malcolms (`designspec-og-cards.md` i hans ateljé, 2026-12-05). En sida med egna, handgjorda taggar (Båtyxan & Kalotten) och sidor märkta `noindex` lämnas orörda.
 
 ## Struktur
 
@@ -28,6 +29,7 @@ truelipstick.github.io/
 ├── style.css               delad stilmall (alla tokens i :root, ljust läge i :root[data-theme="light"])
 ├── tema.js                 mörkt läge som standard, knappen till ljust; laddas i varje sidas <head>
 ├── .nojekyll               stänger av Jekyll, krävs för rena statiska sajter
+├── og/                     förhandsbilder för delade länkar (og-site.png, og-<kategori>.png, og-<inlägg>.png) och bygg.py som gör dem
 ├── vardagsobservationer/
 │   └── index.html          kategorisida (lista av inlägg)
 ├── handelser/
@@ -50,6 +52,13 @@ truelipstick.github.io/
 1. Spara artefakten (tidslinje, samtal, etc) som en HTML-fil i rätt kategorimapp, t ex `handelser/estonia-tidslinje.html`.
 2. Kopiera `_templates/artefakt-mall.html` till samma mapp, döp den, och peka iframens `src` mot artefaktfilen. (Eller skriv prosa direkt, metod B i mallen.)
 3. Öppna kategorins `index.html`, kopiera ett `<li class="entry">` och länka till det nya inlägget. Radera exempelinlägget. Listan sorteras inte av sig själv: placera inlägget efter sitt datum, senaste överst.
+4. Ge inlägget en förhandsbild. Skriptet läser rubriken, datumet och raden under ur kategorins lista, ritar kortet och skriver taggarna i sidan. Det tar ungefär en halv minut och behöver nätet för typsnitten:
+
+   ```bash
+   cd ~/Dev/Webbplatser/truelipstick.github.io && uv run --with playwright==1.65.0 python og/bygg.py
+   ```
+
+   Har en rubrik ändrats efteråt, lägg till `--alla` så ritas alla kort om. `--torrt` visar vad som skulle hända utan att skriva något.
 
 ## Löst hängande sidor (olistade)
 

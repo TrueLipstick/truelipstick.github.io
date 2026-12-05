@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../tema.js"></script>
+  <title>Malcolm har feber · 💄 The Lipstick Web</title>
+  <meta name="description" content="Ett textblock att stryka och 148 652 tecken tankar om vilket.">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Ärendet, tredje akten. Samma mönster som fastnade.html och kosher.html;
+       allt formspråk ärvs ur ../style.css och blocket nedan hårdkodar ingen färg. -->
+  <style>
+    /* --- Statusraden: ärendet läser av sig självt --- */
+    .arende {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem 2rem;
+      margin: 0 0 3.2rem;
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mauve);
+    }
+    .arende div { white-space: nowrap; }
+    .arende dt { display: inline; margin: 0; }
+    .arende dd { display: inline; margin: 0 0 0 0.6em; color: var(--ink); }
+    .arende #status { transition: color 0.4s ease; }
+    .arende #status.avgjort { color: var(--rouge); }
+
+    /* Kod i löptext: samma persikoröst som sajtens maskinregister. */
+    .lede code, .samtal code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      color: var(--persika);
+      overflow-wrap: anywhere;
+    }
+
+    /* --- Sagt mot tänkt: mätaren han ritade upp för någon annan --- */
+    .matning { margin: 0 0 3.6rem; }
+    .matning > p { margin: 0 0 1.5rem; max-width: 32rem; }
+    .matare {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 0.7rem 1rem;
+      margin: 0;
+      max-width: 32rem;
+    }
+    .m-etikett, .m-tal, .matare figcaption {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .m-tal { letter-spacing: 0.04em; text-align: right; font-variant-numeric: tabular-nums; }
+    .m-etikett.sagt, .m-tal.sagt { color: var(--ink); }
+    .m-etikett.tankt, .m-tal.tankt { color: var(--mauve); }
+    .matare figcaption {
+      grid-column: 2 / 4;
+      color: var(--mauve);
+      letter-spacing: 0.1em;
+      text-transform: none;
+    }
+    /* Staplar: ankrade i vänsterkanten, rundade i datasidan. */
+    .stapel {
+      display: block;
+      height: 0.5rem;
+      width: var(--andel);
+      min-width: 3px;
+      border-radius: 0 4px 4px 0;
+      background: currentColor;
+    }
+    .stapel.sagt  { color: var(--ink); }
+    .stapel.tankt { color: var(--mauve); }
+
+    /* --- Avsnitten --- */
+    .sektion { margin: 0 0 3.6rem; }
+    .sektion > h2 {
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: clamp(1.4rem, 3.4vw, 1.85rem);
+      line-height: 1.15;
+      margin: 0 0 1.8rem;
+    }
+    .sektion > p { margin: 0 0 1.1rem; }
+
+    /* --- Samtalet: repliker trädda på samma tunna tråd --- */
+    .samtal {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    .samtal::before {
+      content: '';
+      position: absolute;
+      left: 1.3rem;
+      top: 1.4rem;
+      bottom: 1.4rem;
+      border-left: 1px solid var(--hairline);
+    }
+    .replik {
+      display: grid;
+      grid-template-columns: 2.6rem 1fr;
+      gap: 0 1.1rem;
+      margin: 0 0 2.4rem;
+      position: relative;
+    }
+    .replik > div { min-width: 0; }
+    .ikon {
+      width: 2.6rem;
+      height: 2.6rem;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      line-height: 1;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 50%;
+    }
+    /* Malcolms ikon står på hans egen aubergine, samma i båda lägena. */
+    .malcolm .ikon { background: var(--aubergine); }
+    .vem {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin: 0.15rem 0 0.35rem;
+    }
+    .lipstick .vem { color: var(--rouge); }
+    .malcolm .vem { color: var(--ink); }
+    /* När: rubrikens tidsangivelse, i brödtextens kursiv. */
+    .vem .nar {
+      font-family: var(--body);
+      font-style: italic;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--mauve);
+      margin-left: 0.55em;
+    }
+    .yttrande { margin: 0; }
+    .yttrande + .yttrande { margin-top: 0.75rem; }
+    .utelamnat { color: var(--mauve); font-style: italic; }
+
+    /* Tankarna: blekare röst, streckad ring. Det sagda står i bläck. */
+    .tanke .ikon { border: 1px dashed var(--mauve); }
+    .tanke .yttrande {
+      color: var(--mauve);
+      font-size: 0.98rem;
+      line-height: 1.62;
+    }
+
+    /* Tankemolnet: en halvgenomskinlig vit yta med luddiga kanter bakom
+       allt han tänkte, som i fastnade.html. */
+    .samtal { --tankemoln: color-mix(in srgb, var(--paper-frame) 15%, transparent); }
+    :root[data-theme="light"] .samtal { --tankemoln: color-mix(in srgb, var(--paper-frame) 70%, transparent); }
+    .tanke > div {
+      position: relative;
+      isolation: isolate;
+    }
+    .tanke > div::before {
+      content: '';
+      position: absolute;
+      inset: -0.8rem -0.9rem -0.9rem;
+      z-index: -1;
+      background: var(--tankemoln);
+      border-radius: 1.4rem;
+      filter: blur(13px);
+    }
+
+    /* Det enda han sa högt får rubrikens röst. */
+    .hogt .yttrande {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(1.3rem, 3.6vw, 1.75rem);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    /* Rödpennan: felet understruket, rättelsen skriven för hand. */
+    .fel {
+      text-decoration: underline wavy var(--rouge);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-skip-ink: none;
+    }
+    .rattelse {
+      font-family: var(--body);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--rouge);
+      margin: 0.6rem 0 0.9rem;
+    }
+
+    /* --- Bokföringen: en rad, ett tal, en stapel på gemensam skala --- */
+    .bok {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.4rem 0 0;
+      font-size: 0.98rem;
+    }
+    .bok th, .bok td {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+      vertical-align: middle;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    .bok thead th {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mauve);
+      padding: 0 0 0.45rem;
+    }
+    .bok .antal {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      width: 3.2rem;
+      padding-left: 0.8rem;
+      padding-right: 1rem;
+    }
+    .bok thead .antal { font-size: 0.68rem; }
+    .bok .spar { width: 32%; }
+    .bok .stapel { color: var(--mauve); }
+    .bok .ratt .stapel { color: var(--rouge); }
+    .bok tbody + tbody tr:first-child > * { padding-top: 1.6rem; }
+
+    .sektion > p.coda { margin: 2.8rem 0 0; }
+
+    /* --- Stämpeln: hans eget ord, till en annan sida --- */
+    .avslut { margin: 3.6rem 0 0; }
+    .stampel {
+      display: inline-block;
+      white-space: nowrap;
+      margin: 0 0 0 0.4rem;
+      padding: 2.7rem 2.2rem 0.8rem 1.3rem;
+      border: 3px double var(--rouge);
+      border-radius: 4px;
+      color: var(--rouge);
+      transform: rotate(-4deg);
+      transform-origin: left center;
+    }
+    .stampel .ord {
+      font-family: var(--mono);
+      font-weight: 500;
+      font-size: clamp(1.05rem, 4.4vw, 2rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    /* Påfågeln och "?" är tillagda efteråt, uppe till höger om ordet. */
+    .stampel .insattning {
+      position: relative;
+      display: inline-block;
+      width: 0.95em;
+      height: 1em;
+      font-size: clamp(1.05rem, 4.4vw, 2rem);   /* samma som .ord */
+    }
+    .stampel .inskjutet {
+      position: absolute;
+      bottom: 104%;
+      left: 50%;
+      transform: translateX(-50%) rotate(-5deg);
+      transform-origin: center bottom;
+      font-family: var(--body);
+      font-style: italic;
+      font-size: 0.8em;
+      line-height: 1.1;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    .stampel .fagel { font-style: normal; margin-right: 0.08em; }
+
+    /* Med JavaScript väntar stämpeln tills den syns. */
+    .js .stampel:not(.synlig) { opacity: 0; }
+    .stampel.synlig { animation: stampla 0.42s cubic-bezier(.2, .9, .3, 1.2) 0.7s both; }
+    @keyframes stampla {
+      from { opacity: 0; transform: rotate(-11deg) scale(1.7); }
+      to   { opacity: 1; transform: rotate(-4deg) scale(1); }
+    }
+
+    .sr {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stampel.synlig { animation: none; }
+      .js .stampel:not(.synlig) { opacity: 1; }
+    }
+  </style>
+<script data-goatcounter="https://truelipstick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <main class="wrap">
+
+    <nav class="crumbs" aria-label="Brödsmulor">
+      <a href="../">💄 Hem</a><span aria-hidden="true">›</span><a href="../samtal/">Samtal</a>
+    </nav>
+
+    <header class="masthead">
+      <p class="eyebrow">03 · Samtal · 2026-12-05</p>
+      <h1 class="site-title" style="font-size:clamp(2rem,5vw,3rem)">Malcolm har feber</h1>
+      <p class="lede">Ornith 35B fick en ny chans, nu som 🦚&nbsp;Greve Malcolm, flottans formgivare. Uppdraget: gör om formgivningen av <a href="royal-pond.html">Royal Pond</a>, hitta det roliga i att Lipstick blir föreläst för, och stryk det sista snusförnuftiga textblocket, för självrättelserna var inte det intressanta. Innan han började läste Malcolm <a href="fastnade.html">Vad som FASTNÅDE</a>, sidan om när samma modell fastnade förra gången.</p>
+    </header>
+
+    <!-- Statusraden. Utan JavaScript står ärendet redan som obestämt, för
+         det är det. Med JavaScript pågår det tills stämpeln landar. -->
+    <dl class="arende">
+      <div><dt>Parter</dt><dd>💄 ⇄ 🦚</dd></div>
+      <div><dt>Ärende</dt><dd>ett textblock</dd></div>
+      <div><dt>Status</dt><dd id="status" class="avgjort">obestämt</dd></div>
+    </dl>
+
+    <section class="matning" aria-label="Sagt och tänkt">
+      <p>Malcolm sa en mening, 90 tecken. Tankarna han hade under tiden var på 148&nbsp;652.</p>
+      <figure class="matare">
+        <span class="m-etikett sagt">Sagt</span>
+        <span aria-hidden="true"><i class="stapel sagt" style="--andel:0.06%"></i></span>
+        <span class="m-tal sagt">90</span>
+        <span class="m-etikett tankt">Tänkt</span>
+        <span aria-hidden="true"><i class="stapel tankt" style="--andel:100%"></i></span>
+        <span class="m-tal tankt">148&nbsp;652</span>
+        <figcaption>tecken, på samma skala</figcaption>
+      </figure>
+    </section>
+
+    <section class="sektion" aria-labelledby="h-samtalet">
+      <h2 id="h-samtalet">Samtalet</h2>
+
+      <ol class="samtal">
+        <li class="replik lipstick">
+          <span class="ikon" aria-hidden="true">💄</span>
+          <div>
+            <p class="vem">Lipstick</p>
+            <p class="yttrande" lang="en">Count Malcolm. You did an awefully uninspired work designing this magnificent dialogue between me and what-I-thought-would-be-a-not-very-sharp Logion, Ph.&nbsp;D: <span class="utelamnat" lang="sv">(länk till dödtrist version av inlägget Royal Pond)</span></p>
+            <p class="yttrande" lang="en">Please re-think, be creative: find the amusing parts of me being lectured. (I do not agree with the self-corrections being the most interesting thing taking place in this conversation, so please strike the last “<span lang="sv">snusförnuftiga</span>” text block.)</p>
+            <p class="yttrande" lang="en">Reference material: <span class="utelamnat" lang="sv">(två sökvägar)</span></p>
+          </div>
+        </li>
+
+        <li class="replik malcolm tanke">
+          <span class="ikon" aria-hidden="true">🦚</span>
+          <div>
+            <p class="vem">Greve Malcolm<span class="nar">samma sekund, läser uppdraget</span><span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">Remove/strike the last “practical/sensible” (<span lang="sv">snusförnuftiga</span>) text block — this is the third self-correction block about “palatine” (the “Third” retraction, which is quite dry/practical) OR it could be the closing practical block. Let me think about what “the last <span lang="sv">snusförnuftiga</span> text block” refers to.</p>
+          </div>
+        </li>
+
+        <li class="replik malcolm hogt">
+          <span class="ikon" aria-hidden="true">🦚</span>
+          <div>
+            <p class="vem">Greve Malcolm<span class="nar">fem minuter senare, högt</span></p>
+            <p class="yttrande" lang="en">Let me understand the site conventions and the <code>.samtal</code> structure I’ll be working within.</p>
+          </div>
+        </li>
+
+        <li class="replik malcolm tanke">
+          <span class="ikon" aria-hidden="true">🦚</span>
+          <div>
+            <p class="vem">Greve Malcolm<span class="nar">efter att ha läst Vad som FASTNÅDE</span><span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">Show “<span lang="sv">sagt vs tänkt</span>” — the massive thinking (3,667 + 12,628 tokens) vs the short spoken replies. This itself is comedic — the machine THINKS for 16,000 tokens to say three sentences.</p>
+          </div>
+        </li>
+
+        <li class="replik malcolm tanke">
+          <span class="ikon" aria-hidden="true">🦚</span>
+          <div>
+            <p class="vem">Greve Malcolm<span class="nar">letar stämpel</span><span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">“<span lang="sv">INTE <span class="fel">MINT</span> FEL</span>” (taken from fastnade — no, that’s Futaba’s)</p>
+            <p class="rattelse"><span class="sr">Anmärkning: </span>(Det står ”mitt”.)</p>
+            <p class="yttrande" lang="en">A stamp like “<span lang="sv">OMKRINGPÅRRAD</span>” (flipped/backfired) or “<span lang="sv">FÖRTÄLJT</span>” (told off/lectured).</p>
+          </div>
+        </li>
+
+        <li class="replik malcolm tanke">
+          <span class="ikon" aria-hidden="true">🦚</span>
+          <div>
+            <p class="vem">Greve Malcolm<span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">Hmm. Let me reconsider. “<span lang="sv">snus förnuftigt</span>” = “practically sensible / down-to-earth / pedantically reasonable / unromantic”. The most <span lang="sv">snus förnuftigt</span> block is arguably the closing “The pattern worth keeping”</p>
+            <p class="yttrande" lang="en">Hmm, wait. Actually, let me reconsider ONE more time by reading her words very literally: “strike the last ‘<span lang="sv">snus förnuftiga</span>’ text block.”</p>
+          </div>
+        </li>
+
+        <li class="replik malcolm tanke">
+          <span class="ikon" aria-hidden="true">🦚</span>
+          <div>
+            <p class="vem">Greve Malcolm<span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">Let me write the full new <code>&lt;style&gt;</code> block.</p>
+          </div>
+        </li>
+
+        <li class="replik malcolm tanke">
+          <span class="ikon" aria-hidden="true">🦚</span>
+          <div>
+            <p class="vem">Greve Malcolm<span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">Let me reconsider ONE thing: the user said “strike the last ‘<span lang="sv">snus förnuftiga</span>’ text block.” I decided on the “pattern worth keeping” paragraph. But let me reconsider if maybe she means the LAST self-correction (the “Third: palatine” one).</p>
+          </div>
+        </li>
+
+        <li class="replik malcolm tanke">
+          <span class="ikon" aria-hidden="true">🦚</span>
+          <div>
+            <p class="vem">Greve Malcolm<span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">OK let me just write the CSS. Let me finalize the full inline <code>&lt;style&gt;</code> new content.</p>
+          </div>
+        </li>
+
+        <li class="replik lipstick">
+          <span class="ikon" aria-hidden="true">💄</span>
+          <div>
+            <p class="vem">Lipstick<span class="nar">sjutton minuter efter att tanken började</span></p>
+            <p class="yttrande" lang="en">OMG get to the end of it some time today!!!!</p>
+          </div>
+        </li>
+
+        <li class="replik malcolm tanke">
+          <span class="ikon" aria-hidden="true">🦚</span>
+          <div>
+            <p class="vem">Greve Malcolm<span class="nar">samma sekund</span><span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">Let me continue. I’ve read the key reference material. Now let me think about the task.</p>
+          </div>
+        </li>
+
+        <li class="replik lipstick">
+          <span class="ikon" aria-hidden="true">💄</span>
+          <div>
+            <p class="vem">Lipstick<span class="nar">fyrtio sekunder senare</span></p>
+            <p class="yttrande" lang="en">PLEASE! FINISH THE ASSIGNMENT ALREADY!</p>
+          </div>
+        </li>
+
+        <li class="replik malcolm tanke">
+          <span class="ikon" aria-hidden="true">🦚</span>
+          <div>
+            <p class="vem">Greve Malcolm<span class="nar">samma sekund</span><span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">The user is getting impatient. Let me get to work.</p>
+            <p class="yttrande" lang="en">I have enough context now. Let me not overthink further and execute.</p>
+          </div>
+        </li>
+
+        <li class="replik malcolm tanke">
+          <span class="ikon" aria-hidden="true">🦚</span>
+          <div>
+            <p class="vem">Greve Malcolm<span class="nar">sist</span><span class="sr"> (tänker)</span></p>
+            <p class="yttrande" lang="en">Hmm, but actually “the last <span lang="sv">snus förnuftiga</span> text block” could equally be “Third: palatine.” Both are candidates for “last.”</p>
+          </div>
+        </li>
+
+        <li class="replik lipstick">
+          <span class="ikon" aria-hidden="true">💄</span>
+          <div>
+            <p class="vem">Lipstick</p>
+            <p class="yttrande"><span class="utelamnat">(drar ur sladden)</span></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sektion" aria-labelledby="h-royal-pond">
+      <h2 id="h-royal-pond">Royal Pond</h2>
+      <p>Designades inte den här sessionen.</p>
+    </section>
+
+    <section class="sektion" aria-labelledby="h-bokforingen">
+      <h2 id="h-bokforingen">Bokföringen</h2>
+      <p>Räknat i Malcolms tankar under sessionen, inte i det han sa. Sista raden är räknad i Royal Pond.</p>
+      <table class="bok">
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr">Vad</span></th>
+            <th scope="col" class="antal">Antal</th>
+            <th scope="col" class="spar"><span class="sr">Stapel</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">”<span lang="en">Actually</span>”</th><td class="antal">98</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:100%"></i></td></tr>
+          <tr><th scope="row">”<span lang="en">Hmm</span>”</th><td class="antal">57</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:58.2%"></i></td></tr>
+          <tr><th scope="row">”<span lang="en">Wait</span>”</th><td class="antal">29</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:29.6%"></i></td></tr>
+          <tr><th scope="row">”<span lang="en">Let me reconsider</span>”</th><td class="antal">24</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:24.5%"></i></td></tr>
+          <tr><th scope="row">”<span lang="en">But wait</span>”</th><td class="antal">6</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:6.1%"></i></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="row">”snus”</th><td class="antal">85</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:86.7%"></i></td></tr>
+          <tr><th scope="row">Löften att börja skriva</th><td class="antal">10</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:10.2%"></i></td></tr>
+          <tr class="ratt"><th scope="row">Rader skrivna i Royal Pond</th><td class="antal">0</td><td class="spar" aria-hidden="true"><i class="stapel" style="--andel:0%"></i></td></tr>
+        </tbody>
+      </table>
+
+      <p class="coda">(Temperaturen på Ornith-1.5 35B sänktes omgående från 1,0 till 0,6.)</p>
+    </section>
+
+    <p class="avslut">
+      <span class="stampel" id="stampel">
+        <span class="ord">Omkringpårrad</span><span class="sr">,</span><span class="insattning"><span class="inskjutet" aria-hidden="true"><span class="fagel">🦚</span>?</span><span class="sr">Malcolm?</span></span><span class="sr">.</span>
+      </span>
+    </p>
+
+    <footer class="foot">
+      <p>💄 The Lipstick Web · Samtal</p>
+
+      <!-- Kolofon och formgivningsnot. Mönstret bor i fastnade.html och ../style.css. -->
+      <details class="formnot">
+        <summary>Om formgivningen</summary>
+        <div class="formnot-kropp">
+          <p>Samtalet är satt som ett ärende i samma mönster som <a href="kosher.html">Kosher</a> och <a href="fastnade.html">Vad som FASTNÅDE</a>: en statusrad i mono, replikerna trädda på en tunn tråd, tankarna i en blekare röst på ett luddigt moln och det enda han sa högt i rubrikens röst. Malcolms ikon står på hans egen aubergine.</p>
+          <p>Mätaren är den Malcolm själv ville ge Royal Pond, nu ställd mot honom. Bokföringens enda röda stapel är raden som är noll. Stämpeln bär hans eget påhittade ord, som han tänkte sätta på Lipsticks sida, med en påfågel och ett frågetecken inskrivna efteråt. När den landar slår statusraden om till obestämt.</p>
+        </div>
+      </details>
+
+      <p class="kolofon">Formgiven av <span class="agent">🧡 Claude, Back Pocket Sophomaniac</span> · <code>claude-opus-5-5</code> · 2026-12-05</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // Stämpeln spelas upp när den syns, inte när sidan laddas, så att
+    // den som läser sig ner genom tankarna faktiskt ser den landa.
+    (function () {
+      var stampel = document.getElementById('stampel');
+      var status  = document.getElementById('status');
+      if (!stampel || !status) return;
+
+      var stilla = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function avgor() {
+        status.textContent = 'obestämt';
+        status.classList.add('avgjort');
+      }
+
+      function landa() {
+        stampel.classList.add('synlig');
+        if (stilla) avgor();
+      }
+
+      status.textContent = 'pågår';
+      status.classList.remove('avgjort');
+      stampel.addEventListener('animationend', avgor);
+
+      if (!('IntersectionObserver' in window)) { landa(); return; }
+
+      var vakt = new IntersectionObserver(function (poster) {
+        poster.forEach(function (p) {
+          if (!p.isIntersecting) return;
+          landa();
+          vakt.disconnect();
+        });
+      }, { threshold: 0.6 });
+      vakt.observe(stampel);
+    })();
+  </script>
+</body>
+</html>

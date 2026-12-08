@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../tema.js" data-knapp="nej"></script>
+<title>Motion om korrekt stavning av motionärens namn i föreningens stadgar</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+  /* Artefakten inbäddas i index.html bredvid. Bladet är ett papper, inte en
+     del av väven: det har samma färger i båda lägena, som ett foto. Det som
+     följer läget är bordet det ligger på och skuggan.
+
+     Mått: varje mått på bladet är ett designmått i px gånger --u, där
+     --u = 100cqi / 559. Bladet (A5, 559 × 794 px vid 96 dpi) skalas då som
+     ett enda föremål och texten bryts aldrig om på dator och surfplatta.
+     Under 500 px blir --u fast, så att texten går att läsa på en telefon,
+     och bladet får växa på höjden i stället. */
+  :root {
+    color-scheme: dark;
+    --bord:       transparent;
+    --ark-papper: #efe6d6;   /* lite dovare kräm, så bladet inte bländar mot mörkret */
+    --ark-black:  #2b1d1f;
+    --ark-dampad: #6e5a58;
+    --ark-linje:  #cdbfa8;
+    --accent:     #8a1c2b;   /* oxblod; byt till #502846 för sajtens aubergine */
+    --skugga:     0 1px 2px rgba(0,0,0,.45), 0 10px 22px rgba(0,0,0,.5);
+
+    --serif:  'EB Garamond', Garamond, Georgia, serif;
+    --mono:   'IBM Plex Mono', ui-monospace, monospace;
+    --hand:   'Mrs Saint Delafield', 'Brush Script MT', cursive;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --ark-papper: #fbf7ee;
+    --skugga:     0 1px 2px rgba(36,18,44,.18), 0 10px 22px rgba(36,18,44,.20);
+  }
+
+  html, body { margin: 0; background: var(--bord); }
+  body { padding: 10px 16px 34px; }
+
+  .bord { container-type: inline-size; max-width: 559px; margin: 0 auto; }
+
+  .ark {
+    --u: calc(100cqi / 559);
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    aspect-ratio: 559 / 794;
+    padding: calc(46 * var(--u)) calc(52 * var(--u)) calc(36 * var(--u));
+    display: flex;
+    flex-direction: column;
+    background: var(--ark-papper);
+    color: var(--ark-black);
+    box-shadow: var(--skugga);
+    font-family: var(--serif);
+    font-size: calc(13.6 * var(--u));
+    line-height: 1.42;
+    font-variant-numeric: oldstyle-nums;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    text-rendering: optimizeLegibility;
+  }
+  .ark *, .ark *::before, .ark *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* --- Huvud: rubriken till vänster, lotten till höger --- */
+  .ark-topp {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: calc(16 * var(--u));
+  }
+  .ark-etikett {
+    font-family: var(--mono);
+    font-size: calc(7.6 * var(--u));
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ark-dampad);
+    line-height: 1.6;
+  }
+  .ark-etikett b { color: var(--accent); font-weight: 500; }
+
+  /* Lotten: en biljett med perforerade kortsidor */
+  .lott {
+    flex: none;
+    position: relative;
+    transform: rotate(3.5deg);
+    margin-top: calc(-6 * var(--u));
+    padding: calc(5 * var(--u)) calc(14 * var(--u)) calc(6 * var(--u));
+    border: calc(1.2 * var(--u)) solid var(--accent);
+    color: var(--accent);
+    font-family: var(--mono);
+    text-align: center;
+    line-height: 1.15;
+    --hal: calc(3.2 * var(--u));
+    -webkit-mask:
+      radial-gradient(circle at 0 50%, transparent var(--hal), #000 calc(var(--hal) + .5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 50%, transparent var(--hal), #000 calc(var(--hal) + .5px)) right / 51% 100% no-repeat;
+            mask:
+      radial-gradient(circle at 0 50%, transparent var(--hal), #000 calc(var(--hal) + .5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 50%, transparent var(--hal), #000 calc(var(--hal) + .5px)) right / 51% 100% no-repeat;
+  }
+  .lott::before {
+    content: '';
+    position: absolute;
+    inset: calc(2.4 * var(--u));
+    border: calc(.6 * var(--u)) dashed var(--accent);
+    opacity: .55;
+  }
+  .lott-ord { display: block; font-size: calc(6.6 * var(--u)); letter-spacing: .3em; }
+  .lott-nr  { display: block; font-size: calc(13 * var(--u)); font-weight: 500; letter-spacing: .06em; }
+
+  /* --- Rubrik --- */
+  .ark h1 {
+    font-weight: 500;
+    font-size: calc(23 * var(--u));
+    line-height: 1.12;
+    letter-spacing: -.005em;
+    margin-top: calc(20 * var(--u));
+    max-width: calc(400 * var(--u));
+    hyphens: manual;
+  }
+  .ark-streck {
+    border: 0;
+    height: calc(1.2 * var(--u));
+    width: calc(64 * var(--u));
+    background: var(--accent);
+    margin: calc(14 * var(--u)) 0 calc(14 * var(--u));
+  }
+
+  .ark h2 {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: calc(7.6 * var(--u));
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: calc(16 * var(--u)) 0 calc(6 * var(--u));
+  }
+  .ark p + p { text-indent: 1.4em; }
+
+  /* stadgeordet, så som stadgarna skriver det */
+  .ark q { quotes: '”' '”'; font-style: italic; hyphens: none; -webkit-hyphens: none; white-space: nowrap; }
+
+  /* --- Att-satserna --- */
+  .att-satser { list-style: none; }
+  .att-satser li {
+    position: relative;
+    padding-left: calc(30 * var(--u));
+    margin-bottom: calc(6 * var(--u));
+  }
+  .att-satser li::before {
+    content: 'att';
+    position: absolute;
+    left: 0;
+    font-style: italic;
+    color: var(--accent);
+  }
+  .jav {
+    margin-top: calc(9 * var(--u));
+    font-style: italic;
+    color: var(--ark-dampad);
+  }
+
+  /* --- Underskrift och fot --- */
+  .ark-fot { margin-top: auto; padding-top: calc(10 * var(--u)); }
+  .underskrift { display: flex; justify-content: flex-end; text-align: right; }
+  .ort { font-size: calc(11.6 * var(--u)); }
+  .namnteckning {
+    display: block;
+    font-family: var(--hand);
+    font-size: calc(38 * var(--u));
+    line-height: .9;
+    color: var(--accent);
+    margin: calc(4 * var(--u)) calc(-4 * var(--u)) calc(2 * var(--u)) 0;
+    transform: rotate(-4deg);
+    transform-origin: right center;
+  }
+  .namnfortydligande {
+    display: inline-block;
+    border-top: calc(.6 * var(--u)) solid var(--ark-linje);
+    padding-top: calc(3 * var(--u));
+    font-size: calc(11.6 * var(--u));
+  }
+  .satir {
+    margin-top: calc(18 * var(--u));
+    padding-top: calc(7 * var(--u));
+    border-top: calc(.6 * var(--u)) solid var(--ark-linje);
+    font-family: var(--mono);
+    font-size: calc(7.4 * var(--u));
+    letter-spacing: .06em;
+    color: var(--ark-dampad);
+    line-height: 1.5;
+  }
+  .satir b { color: var(--accent); font-weight: 500; letter-spacing: .14em; }
+
+  /* --- Telefon: läsbar text, bladet växer på höjden --- */
+  @media (max-width: 540px) { body { padding: 6px 5px 28px; } }
+
+  @container (max-width: 499px) {
+    .ark {
+      --u: .96px;
+      aspect-ratio: auto;
+      font-size: calc(15.5 * var(--u));
+      line-height: 1.45;
+      padding: 30px 22px 24px;
+    }
+    .ark h1 { font-size: calc(25 * var(--u)); }
+    .ark-etikett, .ark h2 { font-size: calc(10 * var(--u)); }
+    .lott-ord { font-size: calc(8 * var(--u)); }
+    .lott-nr  { font-size: calc(15 * var(--u)); }
+    .ort, .namnfortydligande { font-size: calc(14 * var(--u)); }
+    .namnteckning { font-size: calc(44 * var(--u)); }
+    .satir { font-size: calc(9.5 * var(--u)); }
+    .att-satser li { padding-left: calc(36 * var(--u)); }
+  }
+
+  /* --- Utskrift: exakt ett A5-blad --- */
+  @page { size: A5; margin: 0; }
+  @media print {
+    html, body { background: #fff; padding: 0; }
+    .bord { max-width: none; width: 148mm; }
+    .ark { width: 148mm; height: 210mm; aspect-ratio: auto; box-shadow: none; background: #fff;
+           -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+  <div class="bord">
+    <article class="ark" aria-label="Motionen som ett A5-blad">
+
+      <header class="ark-topp">
+        <p class="ark-etikett">Motion till årsmötet<br><b>Ärende enligt § 13</b></p>
+        <p class="lott" aria-label="Lott nummer 1982"><span class="lott-ord">Lott</span><span class="lott-nr">Nº 1982</span></p>
+      </header>
+
+      <h1>Motion om korrekt stavning av motionärens namn i&nbsp;föreningens stadgar</h1>
+      <hr class="ark-streck">
+
+      <h2>Bakgrund</h2>
+      <p>Motionären förekommer vid namn på två ställen i föreningens stadgar. Enligt §&nbsp;6 är det <q>lotten</q> som avgör vid lika röstetal i sluten omröstning, och enligt §&nbsp;8 är det <q>lotten</q> som avgör vid lika röstetal när revisorer och suppleanter väljs. Båda gångerna skrivs namnet med liten begynnelsebokstav, vilket strider mot svenska skrivregler för egennamn.</p>
+      <p>Stadgarna anger inte heller hur motionären ska kallas till de omröstningar där hon har utslagsröst, eller om hon har rätt till reseersättning. Såvitt motionären vet har hon aldrig tillfrågats, trots att stadgarna ger henne ett avgörande inflytande över föreningens personval.</p>
+      <p>Det är också anmärkningsvärt att stadgarna ger motionären utslagsröst i val där hon själv inte är upptagen på valsedeln, medan hennes rösträtt i övrigt är villkorad av två månaders medlemskap. Detta bör utredas.</p>
+
+      <h2>Årsmötet föreslås besluta</h2>
+      <ol class="att-satser">
+        <li>som första beslut enligt §&nbsp;13 ersätta <q>lotten</q> med <q>Lotten</q> i §&nbsp;6 och §&nbsp;8;</li>
+        <li>uppdra åt styrelsen att utreda om motionärens utslagsröst bör förenas med arvode;</li>
+        <li>Lotten avgör frågan om bifall till motionen om rösterna faller lika.</li>
+      </ol>
+      <p class="jav">Motionären anmäler härmed jäv i fråga om den tredje att-satsen och begär att anmälan antecknas i protokollet.</p>
+
+      <footer class="ark-fot">
+        <div class="underskrift">
+          <div>
+            <p class="ort">Stockholm den 8 december 2026</p>
+            <span class="namnteckning" aria-hidden="true">Lotten Kalenius</span>
+            <p class="namnfortydligande">Lotten Kalenius, medlemsnummer 1982</p>
+          </div>
+        </div>
+        <p class="satir"><b>Satir.</b> Motionen har inte lämnats in. Stadgarna stavar alltjämt lotten med liten bokstav.</p>
+      </footer>
+
+    </article>
+  </div>
+
+<script>
+  // ?skriv=1 öppnar utskriftsdialogen direkt (länken på inläggssidan).
+  if (/[?&]skriv=1/.test(location.search)) {
+    window.addEventListener('load', function () {
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { window.print(); });
+    });
+  }
+
+  // Höjdrapportering till inläggssidan, samma mönster som Båtyxan & Kalotten.
+  // Mät body, inte documentElement, som sträcks ut till iframens satta höjd.
+  (function () {
+    if (window.parent === window) return;
+    function rapportera() {
+      var h = Math.ceil(document.body.getBoundingClientRect().height);
+      window.parent.postMessage({ type: 'motion-om-lotten-hojd', height: h }, '*');
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(rapportera).observe(document.body);
+    window.addEventListener('load', rapportera);
+    if (document.fonts) document.fonts.ready.then(rapportera);
+    rapportera();
+  })();
+</script>
+</body>
+</html>

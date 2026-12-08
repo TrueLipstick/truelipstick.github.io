@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../tema.js"></script>
+  <title>Motionen om lotten · Apokryfer — 💄 The Lipstick Web</title>
+  <meta name="description" content="Stadgarna låter lotten avgöra vid lika röstetal. Motionären vill att hon stavas med stor bokstav.">
+  <!-- og: skrivs av og/bygg.py, ändra inte för hand -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:site_name" content="💄 The Lipstick Web">
+  <meta property="og:title" content="Motionen om lotten">
+  <meta property="og:description" content="Stadgarna låter lotten avgöra vid lika röstetal. Motionären vill att hon stavas med stor bokstav.">
+  <meta property="og:url" content="https://truelipstick.github.io/apokryfer/motion-om-lotten/">
+  <meta property="og:image" content="https://truelipstick.github.io/og/og-motion-om-lotten.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Förhandsbild: Motionen om lotten på 💄 The Lipstick Web">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /og -->
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    /* Bara mått här; färgerna bor i style.css och bladets egna i ark.html. */
+    .ark-ram { margin: 2.5rem 0 0; }
+    .ark-ram iframe { display: block; width: 100%; aspect-ratio: 592 / 877; height: auto; border: 0; }
+    .ark-ram figcaption { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--mauve); margin-top: 0.6rem; }
+  </style>
+<script data-goatcounter="https://truelipstick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <main class="wrap">
+
+    <nav class="crumbs" aria-label="Brödsmulor">
+      <a href="../../">💄 Hem</a><span aria-hidden="true">›</span><a href="../">Apokryfer</a>
+    </nav>
+
+    <header class="masthead">
+      <p class="eyebrow">Apokryfer · 2026-12-08</p>
+      <h1 class="site-title" style="font-size:clamp(2rem,5vw,3rem)">Motionen om lotten</h1>
+      <p class="lede">Stadgarna låter lotten avgöra vid lika röstetal. Motionären vill att hon stavas med stor bokstav.</p>
+    </header>
+
+    <figure class="ark-ram">
+      <iframe id="ark" src="ark.html" title="Motionen som ett A5-blad" loading="lazy"></iframe>
+      <figcaption><a href="ark.html?skriv=1">Skriv ut bladet</a> · A5, ett blad, eller spara som PDF i utskriftsrutan</figcaption>
+    </figure>
+
+    <!-- KURATORISK LÄSNING: utkast av Claude 2026-12-08, för Lotten att rätta. -->
+    <section class="prose" style="margin-top:3rem">
+      <p>Stadgar skrivs för att ingen ska behöva tolka dem. Ändå lämnar de på två ställen över till slumpen: vid lika röstetal avgör lotten. Regeln är klok, och meningen ser ut som om den handlar om någon.</p>
+      <p>Motionen tar meningen på orden. Ger stadgarna en namngiven person utslagsröst i föreningens personval, bör hon åtminstone stavas rätt, kallas till mötet och få frågan om arvode utredd. Och faller rösterna om motionen lika, är det förstås hon som avgör, sedan hon anmält jäv.</p>
+      <p>Den lämnades aldrig in. Därför hör den hemma bland apokryferna: en text i föreningens eget register, med paragrafer, att-satser och namnteckning, som aldrig blev en handling.</p>
+    </section>
+
+    <footer class="foot">
+      <p>💄 The Lipstick Web · Apokryfer · Motionen om lotten</p>
+
+      <details class="formnot">
+        <summary>Om formgivningen</summary>
+        <div class="formnot-kropp">
+          <p>Motionen är satt som det papper den skulle ha varit, ett A5-blad med stadgeprosa, att-satser och namnteckning, och lotten i hörnet är en biljett. Bladet skalas som ett enda föremål, så att raderna bryts likadant på alla skärmar utom telefonens, där texten i stället får läsbar storlek och bladet växer på höjden. Papperet har samma färg i mörkt och ljust läge; bara bordet det ligger på följer läget.</p>
+        </div>
+      </details>
+
+      <p class="kolofon">Formgiven och byggd av <span class="agent">🧡 Claude, Back Pocket Sophomaniac</span> · <code>claude-opus-5-5</code> · 2026-12-08</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // Bladet rapporterar sin höjd (ark.html). Reservhöjden är aspect-ratio ovan,
+    // som räcker på dator och surfplatta; på telefon växer bladet och behöver detta.
+    (function () {
+      var ram = document.getElementById('ark');
+      window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (e.source === ram.contentWindow && d && d.type === 'motion-om-lotten-hojd' && typeof d.height === 'number') {
+          ram.style.aspectRatio = 'auto';
+          ram.style.height = d.height + 'px';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

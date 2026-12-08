@@ -51,7 +51,7 @@ truelipstick.github.io/
 
 1. Spara artefakten (tidslinje, samtal, etc) som en HTML-fil i rätt kategorimapp, t ex `handelser/estonia-tidslinje.html`.
 2. Kopiera `_templates/artefakt-mall.html` till samma mapp, döp den, och peka iframens `src` mot artefaktfilen. (Eller skriv prosa direkt, metod B i mallen.)
-3. Öppna kategorins `index.html`, kopiera ett `<li class="entry">` och länka till det nya inlägget. Radera exempelinlägget. Listan sorteras inte av sig själv: placera inlägget efter sitt datum, senaste överst.
+3. Öppna kategorins `index.html`, kopiera ett `<li class="entry">` (i Apokryfer ett `<li class="strand">`) och länka till det nya inlägget. Fyll i rubriken, datumet och **raden under rubriken**, det `<p>` som säger i en mening vad inlägget är. Den raden är lätt att glömma men syns för varje besökare i listan, och den blir underraden på förhandsbilden i steg 4; saknas den har kortet bara en rubrik. I Apokryfer står datumet i attributet `data-datum` och numret i `<span class="count">`, nästa lediga nummer. Radera exempelinlägget. Listan sorteras inte av sig själv: placera inlägget efter sitt datum, senaste överst.
 4. Ge inlägget en förhandsbild. Skriptet läser rubriken, datumet och raden under ur kategorins lista, ritar kortet och skriver taggarna i sidan. Det tar ungefär en halv minut. Nätet behövs bara om Fraunces och Newsreader inte är installerade på datorn; då hämtas de från Google Fonts:
 
    ```bash

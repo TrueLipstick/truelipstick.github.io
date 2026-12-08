@@ -51,7 +51,7 @@ När underlaget finns — `.md` eller halvfärdig `.html` — blir det en färdi
 
 - En `.md` **renderas till `.html`** och brödtexten lindas in i sidmallen med `style.css`. Output är vanlig statisk HTML som committas som en helt vanlig fil. 🐡 Futaba gör oftast det här jobbet.
 - En halvfärdig `.html` **putsas färdig** mot samma mall och tokens.
-- Sidan **placeras i rätt mapp** och länkas in från kategorisidan — eller lämnas olänkad om det är en `losa`-sida. 🛰️ Kepler äger repo, commits och Pages-publicering, så det här landar oftast hos henne.
+- Sidan **placeras i rätt mapp** och länkas in från kategorisidan, med en rad under rubriken som säger vad inlägget är (README § Lägg till ett inlägg, steg 3) — eller lämnas olänkad om det är en `losa`-sida. 🛰️ Kepler äger repo, commits och Pages-publicering, så det här landar oftast hos henne.
 - Sidan **får sin förhandsbild**, kortet som syns när länken delas. `og/bygg.py` ritar det ur rubriken och datumet i kategorilistan och skriver taggarna i sidan (README § Lägg till ett inlägg, steg 4). En `losa`-sida får inget kort.
 - 🦞 Velvet håller ihop det hela när flera steg är inblandade, så inget tappas mellan händerna.
 

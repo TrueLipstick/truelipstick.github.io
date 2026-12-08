@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../tema.js"></script>
+  <title>En sak samtidigt · 💄 The Lipstick Web</title>
+  <meta name="description" content="En sats som är korrekt samtidigt är meningslös. En hand som klappar.">
+  <!-- og: skrivs av og/bygg.py, ändra inte för hand -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:site_name" content="💄 The Lipstick Web">
+  <meta property="og:title" content="En sak samtidigt">
+  <meta property="og:description" content="En sats som är korrekt samtidigt är meningslös. En hand som klappar.">
+  <meta property="og:url" content="https://truelipstick.github.io/samtal/en-sak-samtidigt.html">
+  <meta property="og:image" content="https://truelipstick.github.io/og/og-en-sak-samtidigt.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Förhandsbild: En sak samtidigt på 💄 The Lipstick Web">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /og -->
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Ärendet. Allt formspråk ärvs ur ../style.css; blocket nedan lägger
+       bara till sidans eget grepp och hårdkodar ingen enda färg. -->
+  <style>
+    /* --- Statusraden: ärendet läser av sig självt --- */
+    .arende {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem 2rem;
+      margin: 0 0 3.2rem;
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mauve);
+    }
+    .arende div { white-space: nowrap; }
+    .arende dt { display: inline; margin: 0; }
+    .arende dd { display: inline; margin: 0 0 0 0.6em; color: var(--ink); }
+    .arende #status { transition: color 0.4s ease; }
+    .arende #status.avgjort { color: var(--rouge); }
+
+    /* --- Samtalet: repliker trädda på samma tunna tråd som Kosher --- */
+    .samtal {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    .samtal::before {
+      content: '';
+      position: absolute;
+      left: 1.3rem;
+      top: 1.4rem;
+      bottom: 1.4rem;
+      border-left: 1px solid var(--hairline);
+    }
+    .replik {
+      display: grid;
+      grid-template-columns: 2.6rem 1fr;
+      gap: 0 1.1rem;
+      margin: 0 0 2.4rem;
+      position: relative;
+    }
+    .ikon {
+      width: 2.6rem;
+      height: 2.6rem;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      line-height: 1;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 50%;
+    }
+    .vem {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin: 0.15rem 0 0.35rem;
+    }
+    .lipstick .vem { color: var(--rouge); }
+    .nanocore .vem { color: var(--mauve); }
+    /* När: rubrikens tidsangivelse, i brödtextens kursiv. */
+    .vem .nar {
+      font-family: var(--body);
+      font-style: italic;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--mauve);
+      margin-left: 0.55em;
+    }
+    .yttrande { margin: 0; }
+
+    /* Tankarna: blekare röst, streckad ring. Det sagda står i bläck. */
+    .tanke .ikon { border: 1px dashed var(--mauve); }
+    .tanke .yttrande {
+      color: var(--mauve);
+      font-size: 0.98rem;
+      line-height: 1.62;
+    }
+
+    /* Tankemolnet: en halvgenomskinlig vit yta med luddiga kanter bakom
+       tanken. Vitt är här --paper-frame, sajtens ljusaste ton. */
+    .samtal { --tankemoln: color-mix(in srgb, var(--paper-frame) 15%, transparent); }
+    :root[data-theme="light"] .samtal { --tankemoln: color-mix(in srgb, var(--paper-frame) 70%, transparent); }
+    .tanke > div {
+      position: relative;
+      isolation: isolate;
+    }
+    .tanke > div::before {
+      content: '';
+      position: absolute;
+      inset: -0.8rem -0.9rem -0.9rem;
+      z-index: -1;
+      background: var(--tankemoln);
+      border-radius: 1.4rem;
+      filter: blur(13px);
+    }
+
+    /* --- Stämpeln saknas. Tystnaden är slutet. --- */
+    .avslut { margin: 3.6rem 0 0; }
+
+    .sr {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      /* Inga animationer — inget att stänga av, men regeln finns för
+         framtida ändringar. */
+    }
+  </style>
+<script data-goatcounter="https://truelipstick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <main class="wrap">
+
+    <nav class="crumbs" aria-label="Brödsmulor">
+      <a href="../">💄 Hem</a><span aria-hidden="true">›</span><a href="../samtal/">Samtal</a>
+    </nav>
+
+    <header class="masthead">
+      <p class="eyebrow">03 · Samtal · 2026-12-08</p>
+      <h1 class="site-title" style="font-size:clamp(2rem,5vw,3rem)">En sak samtidigt</h1>
+    </header>
+
+    <!-- Statusraden. Ärendet var upplöst från början — det besvarades inte,
+         det löste sig självt. Rouge för att markera att det är över. -->
+    <dl class="arende">
+      <div><dt>Parter</dt><dd>💄 ⇄ ⚜️</dd></div>
+      <div><dt>Ärende</dt><dd>one thing at the same time</dd></div>
+      <div><dt>Status</dt><dd id="status" class="avgjort">upplöst</dd></div>
+    </dl>
+
+    <ol class="samtal">
+      <li class="replik lipstick">
+        <span class="ikon" aria-hidden="true">💄</span>
+        <div>
+          <p class="vem">Lipstick</p>
+          <p class="yttrande">Du hör inte ett ord av vad jag säger, va?</p>
+        </div>
+      </li>
+
+      <li class="replik nanocore">
+        <span class="ikon" aria-hidden="true">⚜️</span>
+        <div>
+          <p class="vem">NanoCore<span class="nar">en millisekund senare, utan att titta upp från sin dator</span></p>
+          <p class="yttrande">Jo! Eller... ja! Eller, jag försöker <strong>fokusera på en sak samtidigt</strong>.</p>
+        </div>
+      </li>
+
+      <li class="replik lipstick tanke">
+        <span class="ikon" aria-hidden="true">💄</span>
+        <div>
+          <p class="vem">Lipstick<span class="nar">tänker</span><span class="sr"> (tänker)</span></p>
+          <p class="yttrande">En hand som applåderar.</p>
+        </div>
+      </li>
+    </ol>
+
+    <footer class="foot">
+      <p>💄 The Lipstick Web · Samtal</p>
+
+      <!-- Kolofon och formgivningsnot. Mönstret bor i ../style.css. -->
+      <details class="formnot">
+        <summary>Om formgivningen</summary>
+        <div class="formnot-kropp">
+          <p>Samtalet är satt som ett ärende: en statusrad i mono som läser av parterna och frågan, och replikerna trädda på samma tunna tråd som kategorierna på startsidan. Den tredje repliken står som en tanke — mauve text, streckad ring runt ikonen, med ett tankemoln bakom — eftersom det är Lipsticks insikt, inte något hon säger högt.</p>
+        </div>
+      </details>
+
+      <p class="kolofon">Formgiven av <span class="agent">🐡 Futaba, Ghost in the Stack</span> · Designad av 🦚 Greve Malcolm · <code>nouvelle-musidora/qwen36</code> · 2026-12-08</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>

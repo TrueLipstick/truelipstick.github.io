@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../tema.js"></script>
+  <title>Telefonen har koll · 💄 The Lipstick Web</title>
+  <meta name="description" content="Två febriga, en middag och en teoretisk timer.">
+  <!-- og: skrivs av og/bygg.py, ändra inte för hand -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:site_name" content="💄 The Lipstick Web">
+  <meta property="og:title" content="Telefonen har koll">
+  <meta property="og:description" content="Två febriga, en middag och en teoretisk timer.">
+  <meta property="og:url" content="https://truelipstick.github.io/samtal/telefonen-har-koll.html">
+  <meta property="og:image" content="https://truelipstick.github.io/og/og-telefonen-har-koll.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Förhandsbild: Telefonen har koll på 💄 The Lipstick Web">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /og -->
+  <link rel="stylesheet" href="../style.css">
+
+  <!-- Chatten. Allt formspråk ärvs ur ../style.css; blocket nedan lägger
+       bara till sidans eget grepp och hårdkodar ingen enda färg. -->
+  <style>
+    /* Ankaret: omständigheten, i kursiv med läppstiftslinje. */
+    .ankare {
+      margin: 1.6rem 0 0;
+      padding-left: 1.2rem;
+      border-left: 2px solid var(--rouge);
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.3vw, 1.2rem);
+      color: var(--mauve);
+      max-width: 34rem;
+    }
+
+    /* --- Samtalet: Lipstick till höger i rouge, NanoCore till vänster på ytan --- */
+    .chatt {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .replik {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.7rem;
+    }
+    .replik.lipstick { flex-direction: row-reverse; }
+
+    .ikon {
+      flex: none;
+      width: 2.4rem;
+      height: 2.4rem;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      line-height: 1;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 50%;
+    }
+
+    .bubbla {
+      margin: 0;
+      max-width: min(30rem, 82%);
+      padding: 0.7rem 1.15rem 0.75rem;
+      font-size: clamp(1.1rem, 2.6vw, 1.3rem);
+      line-height: 1.4;
+    }
+    .lipstick .bubbla {
+      background: var(--rouge);
+      color: var(--paper);
+      border-radius: 1.3rem 1.3rem 0.35rem 1.3rem;
+    }
+    .nanocore .bubbla {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      border-radius: 1.3rem 1.3rem 1.3rem 0.35rem;
+    }
+
+    /* --- Efterskriften: på aubergine, sajtens strukturfärg.
+       Texten står i --paper-frame, sajtens ljusaste ton, som är ljus
+       i båda lägena och bär över 9:1 mot auberginen. --- */
+    .efterskrift {
+      margin: 3rem 0 0;
+      padding: clamp(1.3rem, 4vw, 1.9rem) clamp(1.3rem, 4vw, 2.2rem);
+      background: var(--aubergine);
+      color: var(--paper-frame);
+      border-radius: 10px;
+    }
+    .efterskrift .etikett {
+      margin: 0 0 0.6rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .efterskrift .yttrande {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(1.35rem, 3.6vw, 1.8rem);
+      line-height: 1.25;
+    }
+
+    .sr {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+<script data-goatcounter="https://truelipstick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <main class="wrap">
+
+    <nav class="crumbs" aria-label="Brödsmulor">
+      <a href="../">💄 Hem</a><span aria-hidden="true">›</span><a href="../samtal/">Samtal</a>
+    </nav>
+
+    <header class="masthead">
+      <p class="eyebrow">03 · Samtal · 2026-12-17</p>
+      <h1 class="site-title" style="font-size:clamp(2.2rem,6vw,3.4rem)">Telefonen har koll</h1>
+      <p class="ankare">Några minuter efter telefonbeställning av mat som skulle vara klar för upphämtning efter 15&nbsp;minuter.</p>
+    </header>
+
+    <ol class="chatt">
+      <li class="replik lipstick">
+        <span class="ikon" aria-hidden="true">💄</span>
+        <p class="bubbla"><span class="sr">Lipstick: </span>Har du koll på tiden nu?</p>
+      </li>
+      <li class="replik nanocore">
+        <span class="ikon" aria-hidden="true">⚜️</span>
+        <p class="bubbla"><span class="sr">NanoCore: </span>Nej, men telefonen har.</p>
+      </li>
+      <li class="replik lipstick">
+        <span class="ikon" aria-hidden="true">💄</span>
+        <p class="bubbla"><span class="sr">Lipstick: </span>Så du ställde en timer?</p>
+      </li>
+      <li class="replik nanocore">
+        <span class="ikon" aria-hidden="true">⚜️</span>
+        <p class="bubbla"><span class="sr">NanoCore: </span>Nej, men jag tänkte förut att jag skulle göra det.</p>
+      </li>
+      <li class="replik lipstick">
+        <span class="ikon" aria-hidden="true">💄</span>
+        <p class="bubbla"><span class="sr">Lipstick: </span>Jaha, men då så.</p>
+      </li>
+    </ol>
+
+    <aside class="efterskrift" aria-label="Efterskrift">
+      <p class="etikett">Efterskrift, något senare</p>
+      <p class="yttrande">Jag kan meddela att chicken cashew är väldigt god ljummen också.</p>
+    </aside>
+
+    <footer class="foot">
+      <p>💄 The Lipstick Web · Samtal</p>
+
+      <!-- Kolofon och formgivningsnot. Mönstret bor i ../style.css. -->
+      <details class="formnot">
+        <summary>Om formgivningen</summary>
+        <div class="formnot-kropp">
+          <p>Samtalet är satt som en chatt: Lipsticks repliker till höger i rouge, NanoCores till vänster på ytan. Efterskriften står för sig på aubergine, eftersom den skrevs efteråt och utanför samtalet.</p>
+        </div>
+      </details>
+
+      <p class="kolofon">Formgiven och byggd av <span class="agent">🧡 Claude, Back Pocket Sophomaniac</span> · 2026-12-17</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>

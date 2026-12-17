@@ -19,6 +19,10 @@ Kör efter ett nytt inlägg, från repots rot:
   uv run --with playwright==1.65.0 python og/bygg.py --alla    ritar om alla kort (efter en ändrad rubrik)
   uv run --with playwright==1.65.0 python og/bygg.py --torrt   visar vad som skulle hända, skriver inget
 
+I Claudes molnsession, där bara Chromium finns, ritas korten med --chromium i stället:
+  PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers uv run --with playwright==1.63.0 python og/bygg.py --chromium
+(Playwright-versionen ska vara densamma som den förinstallerade, annars hittar den inte webbläsaren.)
+
 Ritningen sker i Firefox (Playwright 1.65 använder Firefox-bygget 1572 i ~/.cache/ms-playwright). Typsnitten tas från
 datorn om Fraunces, Newsreader och IBM Plex Mono är installerade (på Nouvelle Musidora sedan 2026-12-05, i
 ~/.local/share/fonts/google-fonts/), annars från Google Fonts som på sajten. Skriptet ritar inget kort om Fraunces
@@ -252,7 +256,7 @@ def egna_taggar(s):
     return 'property="og:image"' in t and "<!-- og:" not in t
 
 
-def rita(sidor, alla, torrt):
+def rita(sidor, alla, torrt, chromium=False):
     att_rita = [s for s in sidor if not egna_taggar(s) and not dold(s)
                 and (alla or not (OG / f"og-{s['kort']}.png").exists())]
     if not att_rita:
@@ -264,7 +268,7 @@ def rita(sidor, alla, torrt):
         return
     from playwright.sync_api import sync_playwright  # bara när något ska ritas
     with sync_playwright() as pw:
-        b = pw.firefox.launch()
+        b = (pw.chromium if chromium else pw.firefox).launch()
         try:
             sida = b.new_page(viewport={"width": 1200, "height": 630})
             for s in att_rita:
@@ -363,11 +367,12 @@ def main():
     ap = argparse.ArgumentParser(description="Förhandsbilder för The Lipstick Web.")
     ap.add_argument("--alla", action="store_true", help="rita om alla kort, inte bara de som saknas")
     ap.add_argument("--torrt", action="store_true", help="visa vad som skulle hända, skriv inget")
+    ap.add_argument("--chromium", action="store_true", help="rita i Chromium i stället för Firefox (molnsessionen)")
     a = ap.parse_args()
     OG.mkdir(exist_ok=True)
     sidor = hitta_sidor()
     try:
-        rita(sidor, a.alla, a.torrt)
+        rita(sidor, a.alla, a.torrt, a.chromium)
         skriv_taggar(sidor, a.torrt)
     except KeyboardInterrupt:
         print("\nAvbrutet. Det som hann bli klart är sparat; inget är halvskrivet.")

@@ -57,6 +57,15 @@ När underlaget finns — `.md` eller halvfärdig `.html` — blir det en färdi
 
 Vem som gör vad är mindre viktigt än att det blir gjort. Om du själv vill skriva HTML direkt och hoppa över renderingen — gör det. Vägen är till för dig, inte tvärtom.
 
+## ✅ Det som alltid ska med
+
+Två steg ur listan ovan är inte valfria för ett listat inlägg, hur vägen dit än har sett ut. De glöms lätt, och det märks först när någon delar länken.
+
+1. **Raden under rubriken i kategorilistan.** Datum, rubrik och en mening om vad inlägget är, överst i kategorins `index.html` (README § Lägg till ett inlägg, steg 3). Raden syns för varje besökare i listan, och den blir underraden på förhandsbilden.
+2. **Förhandsbilden och miniatyren vid delning.** Inläggets eget kort i `og/`, ritat av `og/bygg.py`, och Open Graph-taggarna i sidan (steg 4). Kortet är bilden som syns när länken delas, och dess mittkvadrat är miniatyren i appar som visar en kvadratisk tumnagel. Ändras raden under rubriken efteråt ska kortet ritas om.
+
+En `losa`-sida har varken listrad eller kort; där gäller i stället `noindex`.
+
 ## 🔒 Den gyllene regeln (den här är inte mjuk)
 
 En sak är inte ett förslag. Allt formspråk, färger och typsnitt, bor i `style.css`: mörkt läge på `:root`, för det är vad alla besökare möter först, och ljust läge under `:root[data-theme="light"]`. Varje sida laddar `tema.js` i `<head>`, och det är det som minns besökarens val och lägger in knappen som byter till ljust. Hårdkoda **aldrig** en färg eller ett typsnitt i en enskild sida; använd alltid en token. Varje sida ska fungera i både mörkt och ljust läge, och i både mobil- och datorvy. Det är krav, för annars går sidan sönder i ett av lägena utan att någon märker det förrän det är för sent.
@@ -74,6 +83,18 @@ Innan något publiceras: du ser förhandsvisningen och säger ja. Inget pushas u
 Push till `main`. Pages serverar från `main`, mappen `/ (root)`, och adressen `https://truelipstick.github.io` är uppdaterad inom någon minut.
 
 Pushen gör du själv, i en terminal. Repot har en pushspärr som frågar om du är säker (skriv `ja`) och som nekar program och agenter utan terminal. Det är grinden ovan, i maskinform: den som hjälper dig committar och ber dig pusha.
+
+## 📱 Från telefonen
+
+Du behöver inte datorn. Med 🧡 Claude i en molnsession (claude.ai eller Claude-appen) går hela resan från idé till live från soffan, och grinden är densamma: inget blir offentligt förrän du har tryckt. Så publicerades *Telefonen har koll* 2026-12-17.
+
+1. **Berätta vad som ska upp**, gärna med texten inklistrad. Claude kopplar in sajtens repo till sessionen och bygger sidan efter samma regler som här ovan, med listraden och förhandsbilden.
+2. **Titta på förhandsbilderna** som Claude skickar: sidan i mobilvy i mörkt och ljust läge, och kortet som syns när länken delas. Be om ändringar tills du är nöjd.
+3. **Öppna förslaget.** Claude lägger sidan på en egen gren och ger dig en länk till ett förslag (pull request) på GitHub. Öppna den i GitHub-appen eller webbläsaren, inloggad som TrueLipstick.
+4. **Tryck Merge pull request, sedan Confirm merge.** Det är din sammanslagning som publicerar. Står förslaget som utkast, tryck först Ready for review, eller be Claude göra det.
+5. **Vänta en minut eller två.** Vakten och Pages kör som efter en vanlig push, och sidan ligger live. Claude når inte den publicerade sajten från molnet, så den sista titten är din.
+
+Pushspärren ligger bara på datorn och berörs inte: Claude pushar aldrig till `main`, bara till sin egen gren.
 
 ## 🧭 Småsaker värda att minnas
 

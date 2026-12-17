@@ -51,14 +51,14 @@ truelipstick.github.io/
 
 1. Spara artefakten (tidslinje, samtal, etc) som en HTML-fil i rätt kategorimapp, t ex `handelser/estonia-tidslinje.html`.
 2. Kopiera `_templates/artefakt-mall.html` till samma mapp, döp den, och peka iframens `src` mot artefaktfilen. (Eller skriv prosa direkt, metod B i mallen.)
-3. Öppna kategorins `index.html`, kopiera ett `<li class="entry">` (i Apokryfer ett `<li class="strand">`) och länka till det nya inlägget. Fyll i rubriken, datumet och **raden under rubriken**, det `<p>` som säger i en mening vad inlägget är. Den raden är lätt att glömma men syns för varje besökare i listan, och den blir underraden på förhandsbilden i steg 4; saknas den har kortet bara en rubrik. I Apokryfer står datumet i attributet `data-datum` och numret i `<span class="count">`, nästa lediga nummer. Radera exempelinlägget. Listan sorteras inte av sig själv: placera inlägget efter sitt datum, senaste överst.
-4. Ge inlägget en förhandsbild. Skriptet läser rubriken, datumet och raden under ur kategorins lista, ritar kortet och skriver taggarna i sidan. Det tar ungefär en halv minut. Nätet behövs bara om Fraunces och Newsreader inte är installerade på datorn; då hämtas de från Google Fonts:
+3. Öppna kategorins `index.html`, kopiera ett `<li class="entry">` (i Apokryfer ett `<li class="strand">`) och länka till det nya inlägget. Fyll i rubriken, datumet och **raden under rubriken**, det `<p>` som säger i en mening vad inlägget är. **Raden är obligatorisk.** Den är lätt att glömma men syns för varje besökare i listan, och den blir underraden på förhandsbilden i steg 4; saknas den har kortet bara en rubrik. I Apokryfer står datumet i attributet `data-datum` och numret i `<span class="count">`, nästa lediga nummer. Radera exempelinlägget. Listan sorteras inte av sig själv: placera inlägget efter sitt datum, senaste överst.
+4. Ge inlägget en förhandsbild. **Steget är obligatoriskt för varje listat inlägg**: kortet är både förhandsbilden när länken delas och miniatyren i appar som visar en kvadratisk tumnagel, och utan det visar delningen kategorins kort. Skriptet läser rubriken, datumet och raden under ur kategorins lista, ritar kortet och skriver taggarna i sidan. Det tar ungefär en halv minut. Nätet behövs bara om Fraunces och Newsreader inte är installerade på datorn; då hämtas de från Google Fonts:
 
    ```bash
    cd ~/Dev/Webbplatser/truelipstick.github.io && uv run --with playwright==1.65.0 python og/bygg.py
    ```
 
-   Har en rubrik ändrats efteråt, lägg till `--alla` så ritas alla kort om. `--torrt` visar vad som skulle hända utan att skriva något.
+   Har en rubrik ändrats efteråt, lägg till `--alla` så ritas alla kort om. `--torrt` visar vad som skulle hända utan att skriva något. Har bara raden under rubriken ändrats i ett inlägg, radera dess kort i `og/` och kör skriptet igen, så ritas bara det om. I Claudes molnsession, där Firefox saknas, ritar `--chromium` korten i Chromium (kommandot står överst i `og/bygg.py`).
 
 ## Löst hängande sidor (olistade)
 
@@ -98,6 +98,10 @@ cd ~/Dev/Webbplatser/truelipstick.github.io && git push
 ```
 
 Spärren frågar om du är säker. Skriv `ja` och tryck Enter. Ctrl+C eller något annat svar avbryter, och inget skickas. Spärren följer inte med en ny klon; den ligger i `.git/hooks/` och kopieras in för hand.
+
+### Publicera från telefonen
+
+Utan dator går det genom ett förslag (pull request) i stället för en push. Claude i en molnsession lägger sidan på en egen gren, visar förhandsbilder och öppnar förslaget; du slår ihop det i GitHub-appen eller webbläsaren (**Merge pull request**, sedan **Confirm merge**). Sammanslagningen är grinden: inget går live förrän du har gjort den, och Vakten och Pages kör som efter en vanlig push. Så publicerades *Telefonen har koll* 2026-12-17. Vägen steg för steg står i `fran-ide-till-sida.md`.
 
 ## Två saker att minnas
 

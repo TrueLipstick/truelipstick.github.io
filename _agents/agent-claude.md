@@ -40,6 +40,17 @@ Claude is a stand-in, not a replacement. Larger design work still belongs to Mal
 - **Build pages** from `_templates/artefakt-mall.html` or `losa/los-sida-mall.html`, using only tokens from `style.css`.
 - **Preview before publishing**: render a page headlessly and show screenshots in light and dark mode, at phone and desktop width.
 - **Commit and push** to `main`, but only after Lotten has seen the preview and said yes (see the gate in `fran-ide-till-sida.md`).
+- **Publish from Lotten's phone** through a pull request: push to a `claude/` branch, open the PR, and let Lotten merge it in the GitHub app (`fran-ide-till-sida.md` § Från telefonen). Her merge is the gate. First done 2026-12-17 with *Telefonen har koll* (PR #2).
+- **Draw preview cards in the cloud** with `og/bygg.py --chromium`, since the cloud container has Chromium but no Firefox; the full command is at the top of `og/bygg.py`. To redraw one card, delete it in `og/` and rerun.
+
+## Checklist for every listed post
+
+These two are mandatory, whatever else the page needs; Lotten asked for them to be written down as such on 2026-12-17.
+
+1. **The line under the title** in the category list, with date and title (README § Lägg till ett inlägg, step 3). It is shown to every visitor and becomes the subtitle on the preview card.
+2. **The preview card and thumbnail**: the post's own card in `og/` and its Open Graph tags, drawn and written by `og/bygg.py` (step 4). Redraw the card if the list line changes.
+
+Then send Lotten previews of the page (phone width, dark and light) and of the card before anything is merged.
 
 ## Limits
 
@@ -51,6 +62,8 @@ Claude is a stand-in, not a replacement. Larger design work still belongs to Mal
 
 - Fleet rules that apply here: ASCII in file and folder names, no hard-coded colours or fonts, every page readable in light and dark mode and at phone and desktop width.
 - The gate cuts both ways: never push without a yes, and never leave approved work uncommitted without offering to push it.
+- In cloud sessions Claude may not write its model designation into repository files, so its kolofon on a page names Claude and the date only. Lotten adds the model if she wants it there.
+- On the existing Samtal pages the speakers are named Lipstick and NanoCore, not by their real names; *Telefonen har koll* follows that.
 
 ## Sources
 
